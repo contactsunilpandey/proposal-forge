@@ -46,6 +46,8 @@ Configure these variables in `.env.local` (never commit `.env.local` or `.runtim
 
 > **Fail-Closed Guarantee:** Setting `AI_LOCAL_ONLY=true` refuses to start model or embedding work if any cloud provider is configured.
 
+> **Admin Runtime Switching:** Once provider API keys and optional dedicated vector DB URLs (`GEMINI_VECTOR_DATABASE_URL`, `OPENAI_VECTOR_DATABASE_URL`) are configured in `.env.local`, admins can stage profile switches and manage **Automatic / Direct / Background** execution policy from the **AI Configuration** screen (see [User Manual — AI Configuration & Execution Policy](USER_MANUAL.md#ai-configuration--execution-policy-aiconfigurationpage-executionpolicypanel)). Profile switches stage to `.runtime/ai-profile.json` and require restarting both the web app and `npm run worker` when idle.
+
 ### Safety, Worker & Logging Controls (Recommended Defaults)
 | Variable | Default | Purpose |
 | --- | --- | --- |

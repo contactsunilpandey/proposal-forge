@@ -81,11 +81,46 @@ The **second Human-in-the-Loop interrupt gate** (runs after drafting, semantic c
 - **Applying Decisions & Approving:** Stage decisions across tabs, click **Apply decisions** (persisted via LangGraph checkpoint), and once all blocking quality and editorial findings are resolved, click **Approve & Finalize** to unlock the clean client-ready `FINAL.docx`.
 
 ### 2.8 Admin Screens
-- **AI Configuration (`AiConfigurationPage`, `ExecutionPolicyPanel`):**
-  - Switch between configured AI profiles (e.g., OpenAI, Gemini, LM Studio, Ollama) and set the workflow execution policy (**Automatic**, **Direct**, or **Background**).
-  - Background mode requires an online worker (`npm run worker`) matching the active provider/model/embedding profile.
-- **User Administration (`UserAdminPage`):**
-  - Create new users, assign roles (`author`, `manager`, `admin`), disable/enable accounts, and trigger password resets.
+
+#### AI Configuration & Execution Policy (`AiConfigurationPage`, `ExecutionPolicyPanel`)
+Accessible only to **`admin`** accounts. Settings on this screen apply **server-wide to every account**; proposal ownership, sharing permissions, and primary database records (users, proposals, LangGraph checkpoints) are never altered when switching profiles.
+
+##### 1. Server AI Profiles
+Admins can choose from five server profiles. Unavailable options are disabled automatically with inline status messages explaining which server environment variable or vector database check is missing:
+
+| Profile Option | Chat / Evaluation | Embeddings | Vector Store | Prerequisites |
+| --- | --- | --- | --- | --- |
+| **Local full profile** (`configured`) | Configured local model (Ollama / LM Studio) | Local embeddings | Primary DB (`DATABASE_URL`, 768-dim) | Always available (default) |
+| **Gemini chat + local embeddings** (`gemini`) | Gemini chat & evaluation | Local embeddings (e.g., Nomic) | Primary DB (`DATABASE_URL`) | `GEMINI_API_KEY` (or `GOOGLE_API_KEY`) |
+| **Gemini full profile** (`gemini-full`) | Gemini chat & evaluation | `gemini-embedding-001` | Dedicated `GEMINI_VECTOR_DATABASE_URL` (`GEMINI_EMBEDDING_DIMENSIONS`, default `768`) | `GEMINI_API_KEY` + compatible `vector(N)` column on `public.langchain_chunks` |
+| **OpenAI chat + local embeddings** (`openai`) | OpenAI chat & evaluation | Local embeddings (e.g., Nomic) | Primary DB (`DATABASE_URL`) | `OPENAI_API_KEY` |
+| **OpenAI full profile** (`openai-full`) | OpenAI chat & evaluation | `text-embedding-3-small` | Dedicated `OPENAI_VECTOR_DATABASE_URL` (`1536`-dim) | `OPENAI_API_KEY` + compatible `vector(1536)` column on `public.langchain_chunks` |
+
+- **Live Vector Database Compatibility Check:** When the page loads (and again when staging), the server inspects `public.langchain_chunks.embedding` in the assigned vector database to verify the `pgvector` dimension matches.
+- **Source Re-Ingestion Rule:** When switching to a full cloud profile (`gemini-full` or `openai-full`) backed by a separate vector database, source documents must be ingested into that vector profile before retrieval can use them.
+- **Currently Active Profile Card:** Displays the live running **Provider**, **Model**, **Embeddings** (`provider · model · dimensions`), and **Cost mode** (`Local only` vs. `Paid provider enabled`).
+- **Staged Activation & Restart Flow:**
+  1. Selecting any paid cloud profile prompts for explicit confirmation because it enables paid API calls for all users.
+  2. Clicking **Stage selected profile** writes the selection atomically to `.runtime/ai-profile.json` without interrupting in-flight requests.
+  3. Wait until no workflow is running, then **restart both the Next.js web application and `npm run worker`** so both processes boot with the newly staged profile.
+
+##### 2. Workflow Execution Policy (`ExecutionPolicyPanel`)
+Controls how **substantial workflow operations** (proposal generation, section drafting, claim verification, manager review re-runs) execute. **Live chat and lightweight lookups always remain direct** for low-latency responsiveness.
+
+| Policy | Behavior |
+| --- | --- |
+| **Automatic** | Local providers run via durable background jobs (`workflow_jobs`); paid cloud providers run directly inside the web request. |
+| **Direct** | Runs substantial workflow operations directly inside the web request. |
+| **Background** | Queues substantial workflow operations for the durable background worker (`npm run worker`). |
+
+- **Live Worker & Queue Status:** Shows **Effective mode** (`direct` or `background`), **Matching worker** (`Online (N)` when at least one worker with the exact matching provider/model/embedding profile has reported a heartbeat within the last 30 seconds, otherwise `Offline`), and current **Jobs** (`running` and `queued` counts).
+- **Safety Guards (preventing orphaned jobs):**
+  - You cannot change the execution policy while any background job is `queued` or `running` (`409` conflict — wait for completion or cancel active jobs first).
+  - You cannot enable a policy whose effective mode is `background` unless a **matching** worker is online.
+  - Unlike AI profile changes, execution policy updates take effect **immediately for new operations** (no app restart required) and are recorded in `workflow_audit_events`.
+
+#### User Administration (`UserAdminPage`)
+- Create new users, assign roles (`author`, `manager`, `admin`), disable/enable accounts, and trigger password resets.
 
 ---
 
