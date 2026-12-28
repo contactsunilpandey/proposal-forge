@@ -1,0 +1,79 @@
+name: Feature Spec
+description: Define a spec-first feature proposal (problem, invariants, contracts, and acceptance criteria) before planning or coding.
+title: "[Spec]: "
+labels: ["spec", "enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template for **non-trivial features, schema changes, LangGraph workflow updates, or invariant-touching work**.
+        Implementation plans stay ephemeral (in agent artifacts or PR descriptions) so `docs/` remains strictly living documentation.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem & Goal
+      description: What user or engineering problem does this solve, and why now?
+      placeholder: Describe the problem, target user/role, and desired outcome.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: invariants
+    attributes:
+      label: Core Product Invariants Affected
+      description: Check every invariant touched by this spec (see CONTRIBUTING.md and docs/ROADMAP.md).
+      options:
+        - label: Deterministic commercials (no LLM arithmetic or pricing totals)
+        - label: Authoritative LangGraph PostgreSQL checkpoints (no manual checkpoint edits)
+        - label: Account / proposal ownership isolation (requireUser / requireProposalAccess)
+        - label: Fail-closed local-only mode (AI_LOCAL_ONLY=true)
+        - label: Confidentiality in logs & health endpoints (redacted logger, zero prompts/secrets)
+        - label: Strict final DOCX export gate (mode=final requires Manager Review approval)
+        - label: Evidence-grounded claim verification & quality gates
+
+  - type: textarea
+    id: contract
+    attributes:
+      label: API / Database / UI Contract
+      description: Specify routes, payload shapes, migrations, UI screens/states, or CLI commands.
+      placeholder: |
+        - **API / Routes:**
+        - **Database / Migrations:**
+        - **UI / UX:**
+        - **Config / Env Vars:**
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: Concrete, testable conditions that define "done" (beyond unit tests passing).
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: Out of Scope / Non-Goals
+      description: Explicitly list what this spec will NOT address to prevent scope creep.
+      placeholder: "- ..."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: living_docs
+    attributes:
+      label: Living Docs to Update on Delivery
+      description: Which existing files in docs/ will need an in-place update when this ships?
+      options:
+        - label: docs/ARCHITECTURE.md
+        - label: docs/DATABASE_SCHEMA.md
+        - label: docs/USER_MANUAL.md
+        - label: docs/DEPLOYMENT_AND_OPERATIONS.md
+        - label: docs/ROADMAP.md
+        - label: docs/TESTING_AND_EVALUATION.md

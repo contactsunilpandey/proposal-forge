@@ -20,17 +20,17 @@ Every PR must preserve these core invariants (detailed in [docs/ROADMAP.md](docs
 
 ## 2. Spec-Driven Development Workflow
 
-For non-trivial features or architectural changes:
+For non-trivial features, schema changes, or invariant-touching work, follow **Spec → Plan → Execute** while keeping `docs/` strictly for living, current-state documentation:
 
-1. **Propose a Spec** describing the problem, invariants, API/UI contracts, and acceptance criteria.
-2. **Draft an Implementation Plan** breaking work into verifiable phases and tests.
+1. **Propose a Spec (GitHub Issue):** Open an issue using the **Feature Spec** template (`.github/ISSUE_TEMPLATE/feature_spec.yml`) describing the problem, invariants affected, API/DB/UI contracts, and acceptance criteria.
+2. **Draft an Implementation Plan (Ephemeral):** Break work into verifiable phases and tests in an ephemeral coding-agent plan artifact or in the PR description — **do not commit temporary specs, task checklists, or plans into `docs/`**.
 3. **Implement on a Descriptive Branch** created from `main`:
    - `feature/<short-description>` for new features
    - `fix/<short-description>` for bug fixes
    - `docs/<short-description>` for documentation updates
    - `chore/<short-description>` for build, CI, or dependency updates
 4. **Use Conventional Commits:** `<type>(<scope>): <imperative summary>` (e.g., `feat(export): add internal draft watermark`). Keep commits atomic.
-5. **Open a Pull Request against `main`** with a clear summary and verification output.
+5. **Sync Living Docs & Open a Pull Request against `main`:** Update existing `docs/*.md` files in-place if shipped behavior or schema changed, link the spec issue with `Closes #<number>`, and include verification output.
 
 ---
 
