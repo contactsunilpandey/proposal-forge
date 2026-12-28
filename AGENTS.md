@@ -8,6 +8,10 @@ This repository uses Next.js 16 (App Router + Turbopack). APIs, conventions, and
 
 - **Governing Roadmap & Architecture:** Follow [docs/ROADMAP.md](docs/ROADMAP.md), [docs/reference/product-roadmap-v1.1.md](docs/reference/product-roadmap-v1.1.md), and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 - **Branching & Commits:** Never commit directly to `main`. Create a descriptive `feature/*`, `fix/*`, `docs/*`, or `chore/*` branch and use atomic Conventional Commits.
+- **Documentation Hygiene (Spec → Plan → Execute):** `docs/` is strictly for living, current-state documentation.
+  - Never commit temporary feature specs, task checklists, or implementation plans into `docs/`.
+  - Keep feature specs in GitHub Issues (using `.github/ISSUE_TEMPLATE/feature_spec.yml`) and implementation plans in ephemeral agent artifacts or PR descriptions.
+  - Update existing `docs/*.md` files in-place in the same PR only when shipped behavior, architecture, or schema changes.
 - **Core Product Invariants:**
   - Preserve deterministic commercials, PostgreSQL checkpoint/HITL behavior, multi-format ingestion, XLSX multi-table support, watermarked draft vs. gated final DOCX export, and redacted logging.
   - Never manually edit LangGraph checkpoint rows in PostgreSQL.
