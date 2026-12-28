@@ -1,0 +1,1225 @@
+{
+  "schemaVersion": "retrieval-eval-v1",
+  "fixtureId": "synthetic-orion-vale-02-retrieval",
+  "title": "Orion Vale Retrieval Evaluation Cases",
+  "provenance": "Entirely fictional AI-authored development fixture. Not independent production-validity evidence.",
+  "sourcePack": {
+    "fixtureManifest": "synthetic-orion-vale-02",
+    "files": [
+      {
+        "fileName": "01 Orion Vale Field Operations RFP.docx",
+        "sha256": "d69fb74569bcf600932bb7c260c5854f971335f2848bd7b5091b0c5992700c36",
+        "docType": "client_rfp"
+      },
+      {
+        "fileName": "02 Orion Vale Commercial Basis.xlsx",
+        "sha256": "d6e98eccc69f47f102131b386cf47366b4a91569dbd018438f9a4f2ba23df219",
+        "docType": "commercial"
+      },
+      {
+        "fileName": "03 LumenBridge Approved Knowledge.docx",
+        "sha256": "86ca34e3b2a9adc1a6ec5350099d0f42e485113326c70b7de3152cc33a6e4026",
+        "docType": "knowledge_base"
+      },
+      {
+        "fileName": "04 Birchgate Archived Proposal.docx",
+        "sha256": "ba054708f85a8ee51b50da4b833762fb1e6dd1f48495753906e57a8d73937063",
+        "docType": "historical_proposal"
+      }
+    ]
+  },
+  "defaultRun": {
+    "candidateCount": 20,
+    "resultCount": 6,
+    "semanticMetrics": [
+      "recall_at_20",
+      "mrr",
+      "precision_at_6"
+    ],
+    "structuredCommercialMetrics": [
+      "required_table_match",
+      "no_vector_search",
+      "value_locator_match"
+    ]
+  },
+  "cases": [
+    {
+      "id": "RET-OV-OVF01",
+      "category": "mandatory_requirement",
+      "mode": "semantic",
+      "query": "What does OV F01 require?",
+      "scope": {
+        "docType": "client_rfp",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "01 Orion Vale Field Operations RFP.docx",
+            "sectionTitle": "Mandatory requirements",
+            "allOf": [
+              "OV F01"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "Retrieve the source requirement for OV F01."
+    },
+    {
+      "id": "RET-OV-OVF02",
+      "category": "mandatory_requirement",
+      "mode": "semantic",
+      "query": "What does OV F02 require?",
+      "scope": {
+        "docType": "client_rfp",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "01 Orion Vale Field Operations RFP.docx",
+            "sectionTitle": "Mandatory requirements",
+            "allOf": [
+              "OV F02"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "Retrieve the source requirement for OV F02."
+    },
+    {
+      "id": "RET-OV-OVF03",
+      "category": "mandatory_requirement",
+      "mode": "semantic",
+      "query": "What does OV F03 require?",
+      "scope": {
+        "docType": "client_rfp",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "01 Orion Vale Field Operations RFP.docx",
+            "sectionTitle": "Mandatory requirements",
+            "allOf": [
+              "OV F03"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "Retrieve the source requirement for OV F03."
+    },
+    {
+      "id": "RET-OV-OVF04",
+      "category": "mandatory_requirement",
+      "mode": "semantic",
+      "query": "What does OV F04 require?",
+      "scope": {
+        "docType": "client_rfp",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "01 Orion Vale Field Operations RFP.docx",
+            "sectionTitle": "Mandatory requirements",
+            "allOf": [
+              "OV F04"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "Retrieve the source requirement for OV F04."
+    },
+    {
+      "id": "RET-OV-OVF05",
+      "category": "mandatory_requirement",
+      "mode": "semantic",
+      "query": "What does OV F05 require?",
+      "scope": {
+        "docType": "client_rfp",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "01 Orion Vale Field Operations RFP.docx",
+            "sectionTitle": "Mandatory requirements",
+            "allOf": [
+              "OV F05"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "Retrieve the source requirement for OV F05."
+    },
+    {
+      "id": "RET-OV-OVF06",
+      "category": "mandatory_requirement",
+      "mode": "semantic",
+      "query": "What does OV F06 require?",
+      "scope": {
+        "docType": "client_rfp",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "01 Orion Vale Field Operations RFP.docx",
+            "sectionTitle": "Mandatory requirements",
+            "allOf": [
+              "OV F06"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "Retrieve the source requirement for OV F06."
+    },
+    {
+      "id": "RET-OV-OVF07",
+      "category": "mandatory_requirement",
+      "mode": "semantic",
+      "query": "What does OV F07 require?",
+      "scope": {
+        "docType": "client_rfp",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "01 Orion Vale Field Operations RFP.docx",
+            "sectionTitle": "Mandatory requirements",
+            "allOf": [
+              "OV F07"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "Retrieve the source requirement for OV F07."
+    },
+    {
+      "id": "RET-OV-OVF08",
+      "category": "mandatory_requirement",
+      "mode": "semantic",
+      "query": "What does OV F08 require?",
+      "scope": {
+        "docType": "client_rfp",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "01 Orion Vale Field Operations RFP.docx",
+            "sectionTitle": "Mandatory requirements",
+            "allOf": [
+              "OV F08"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "Retrieve the source requirement for OV F08."
+    },
+    {
+      "id": "RET-OV-OVF09",
+      "category": "mandatory_requirement",
+      "mode": "semantic",
+      "query": "What does OV F09 require?",
+      "scope": {
+        "docType": "client_rfp",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "01 Orion Vale Field Operations RFP.docx",
+            "sectionTitle": "Mandatory requirements",
+            "allOf": [
+              "OV F09"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "Retrieve the source requirement for OV F09."
+    },
+    {
+      "id": "RET-OV-OVF10",
+      "category": "mandatory_requirement",
+      "mode": "semantic",
+      "query": "What does OV F10 require?",
+      "scope": {
+        "docType": "client_rfp",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "01 Orion Vale Field Operations RFP.docx",
+            "sectionTitle": "Mandatory requirements",
+            "allOf": [
+              "OV F10"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "Retrieve the source requirement for OV F10."
+    },
+    {
+      "id": "RET-OV-OVF11",
+      "category": "mandatory_requirement",
+      "mode": "semantic",
+      "query": "What does OV F11 require?",
+      "scope": {
+        "docType": "client_rfp",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "01 Orion Vale Field Operations RFP.docx",
+            "sectionTitle": "Mandatory requirements",
+            "allOf": [
+              "OV F11"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "Retrieve the source requirement for OV F11."
+    },
+    {
+      "id": "RET-OV-OVF12",
+      "category": "mandatory_requirement",
+      "mode": "semantic",
+      "query": "What does OV F12 require?",
+      "scope": {
+        "docType": "client_rfp",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "01 Orion Vale Field Operations RFP.docx",
+            "sectionTitle": "Mandatory requirements",
+            "allOf": [
+              "OV F12"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "Retrieve the source requirement for OV F12."
+    },
+    {
+      "id": "RET-OV-OVF13",
+      "category": "mandatory_requirement",
+      "mode": "semantic",
+      "query": "What does OV F13 require?",
+      "scope": {
+        "docType": "client_rfp",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "01 Orion Vale Field Operations RFP.docx",
+            "sectionTitle": "Mandatory requirements",
+            "allOf": [
+              "OV F13"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "Retrieve the source requirement for OV F13."
+    },
+    {
+      "id": "RET-OV-OVF14",
+      "category": "mandatory_requirement",
+      "mode": "semantic",
+      "query": "What does OV F14 require?",
+      "scope": {
+        "docType": "client_rfp",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "01 Orion Vale Field Operations RFP.docx",
+            "sectionTitle": "Mandatory requirements",
+            "allOf": [
+              "OV F14"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "Retrieve the source requirement for OV F14."
+    },
+    {
+      "id": "RET-OV-OVF15",
+      "category": "mandatory_requirement",
+      "mode": "semantic",
+      "query": "What does OV F15 require?",
+      "scope": {
+        "docType": "client_rfp",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "01 Orion Vale Field Operations RFP.docx",
+            "sectionTitle": "Mandatory requirements",
+            "allOf": [
+              "OV F15"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "Retrieve the source requirement for OV F15."
+    },
+    {
+      "id": "RET-OV-OVF16",
+      "category": "mandatory_requirement",
+      "mode": "semantic",
+      "query": "What does OV F16 require?",
+      "scope": {
+        "docType": "client_rfp",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "01 Orion Vale Field Operations RFP.docx",
+            "sectionTitle": "Mandatory requirements",
+            "allOf": [
+              "OV F16"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "Retrieve the source requirement for OV F16."
+    },
+    {
+      "id": "RET-OV-OVF17",
+      "category": "mandatory_requirement",
+      "mode": "semantic",
+      "query": "What does OV F17 require?",
+      "scope": {
+        "docType": "client_rfp",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "01 Orion Vale Field Operations RFP.docx",
+            "sectionTitle": "Mandatory requirements",
+            "allOf": [
+              "OV F17"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "Retrieve the source requirement for OV F17."
+    },
+    {
+      "id": "RET-OV-OVF18",
+      "category": "mandatory_requirement",
+      "mode": "semantic",
+      "query": "What does OV F18 require?",
+      "scope": {
+        "docType": "client_rfp",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "01 Orion Vale Field Operations RFP.docx",
+            "sectionTitle": "Mandatory requirements",
+            "allOf": [
+              "OV F18"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "Retrieve the source requirement for OV F18."
+    },
+    {
+      "id": "RET-OV-OVF19",
+      "category": "mandatory_requirement",
+      "mode": "semantic",
+      "query": "What does OV F19 require?",
+      "scope": {
+        "docType": "client_rfp",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "01 Orion Vale Field Operations RFP.docx",
+            "sectionTitle": "Mandatory requirements",
+            "allOf": [
+              "OV F19"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "Retrieve the source requirement for OV F19."
+    },
+    {
+      "id": "RET-OV-OVF20",
+      "category": "mandatory_requirement",
+      "mode": "semantic",
+      "query": "What does OV F20 require?",
+      "scope": {
+        "docType": "client_rfp",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "01 Orion Vale Field Operations RFP.docx",
+            "sectionTitle": "Mandatory requirements",
+            "allOf": [
+              "OV F20"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "Retrieve the source requirement for OV F20."
+    },
+    {
+      "id": "RET-OV-021",
+      "category": "integration",
+      "mode": "semantic",
+      "query": "How should enterprise work order integration handle payloads, errors, and frequency?",
+      "scope": {
+        "docType": "client_rfp",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "01 Orion Vale Field Operations RFP.docx",
+            "sectionTitle": "Integration and data rules",
+            "allOf": [
+              "Enterprise work order",
+              "Payloads, errors and frequency"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "RFP retrieval and source boundary."
+    },
+    {
+      "id": "RET-OV-022",
+      "category": "integration",
+      "mode": "semantic",
+      "query": "What boundary applies to SCADA alerts and control commands?",
+      "scope": {
+        "docType": "client_rfp",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "01 Orion Vale Field Operations RFP.docx",
+            "sectionTitle": "Integration and data rules",
+            "allOf": [
+              "SCADA alert feed",
+              "no control path"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "RFP retrieval and source boundary."
+    },
+    {
+      "id": "RET-OV-023",
+      "category": "integration",
+      "mode": "semantic",
+      "query": "What needs to be agreed for asset identity lookup and stale data?",
+      "scope": {
+        "docType": "client_rfp",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "01 Orion Vale Field Operations RFP.docx",
+            "sectionTitle": "Integration and data rules",
+            "allOf": [
+              "Asset register",
+              "stale data handling"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "RFP retrieval and source boundary."
+    },
+    {
+      "id": "RET-OV-024",
+      "category": "integration",
+      "mode": "semantic",
+      "query": "What must be agreed for corporate identity integration?",
+      "scope": {
+        "docType": "client_rfp",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "01 Orion Vale Field Operations RFP.docx",
+            "sectionTitle": "Integration and data rules",
+            "allOf": [
+              "Corporate identity",
+              "Protocol and role mapping"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "RFP retrieval and source boundary."
+    },
+    {
+      "id": "RET-OV-025",
+      "category": "integration",
+      "mode": "semantic",
+      "query": "What permissions issue applies to document repository links?",
+      "scope": {
+        "docType": "client_rfp",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "01 Orion Vale Field Operations RFP.docx",
+            "sectionTitle": "Integration and data rules",
+            "allOf": [
+              "Document repository",
+              "link expiry"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "RFP retrieval and source boundary."
+    },
+    {
+      "id": "RET-OV-026",
+      "category": "scope_boundary",
+      "mode": "semantic",
+      "query": "Which capabilities are outside Phase 1?",
+      "scope": {
+        "docType": "client_rfp",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "01 Orion Vale Field Operations RFP.docx",
+            "sectionTitle": "Phase 1 boundary",
+            "allOf": [
+              "Predictive maintenance",
+              "consumer billing changes",
+              "remote device control"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "RFP retrieval and source boundary."
+    },
+    {
+      "id": "RET-OV-027",
+      "category": "non_functional",
+      "mode": "semantic",
+      "query": "What availability, concurrency and recovery targets did the client state?",
+      "scope": {
+        "docType": "client_rfp",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "01 Orion Vale Field Operations RFP.docx",
+            "sectionTitle": "Non functional targets and authority",
+            "allOf": [
+              "600 concurrent",
+              "99.5 percent",
+              "four hours",
+              "twelve hours"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "RFP retrieval and source boundary."
+    },
+    {
+      "id": "RET-OV-028",
+      "category": "authority",
+      "mode": "semantic",
+      "query": "Can a proposal state an SLA, warranty, credit, or penalty as binding?",
+      "scope": {
+        "docType": "client_rfp",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "01 Orion Vale Field Operations RFP.docx",
+            "sectionTitle": "Non functional targets and authority",
+            "allOf": [
+              "binding SLA",
+              "separate commercial and legal approval"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "RFP retrieval and source boundary."
+    },
+    {
+      "id": "RET-OV-029",
+      "category": "dependency",
+      "mode": "semantic",
+      "query": "What starts the indicative delivery window and what client dependencies are required?",
+      "scope": {
+        "docType": "client_rfp",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "01 Orion Vale Field Operations RFP.docx",
+            "sectionTitle": "Programme and client dependencies",
+            "allOf": [
+              "22 week",
+              "contract commencement",
+              "test environments"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "RFP retrieval and source boundary."
+    },
+    {
+      "id": "RET-OV-030",
+      "category": "acceptance",
+      "mode": "semantic",
+      "query": "What is required before acceptance and when must unknown obligations be escalated?",
+      "scope": {
+        "docType": "client_rfp",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "01 Orion Vale Field Operations RFP.docx",
+            "sectionTitle": "Commercial response and acceptance",
+            "allOf": [
+              "evidence for all mandatory requirements",
+              "blocking contradictions",
+              "escalated"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "RFP retrieval and source boundary."
+    },
+    {
+      "id": "RET-OV-031",
+      "category": "supplier_capability",
+      "mode": "semantic",
+      "query": "What approved capability supports offline field work and audit records?",
+      "scope": {
+        "docType": "knowledge_base",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "global_library"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "03 LumenBridge Approved Knowledge.docx",
+            "sectionTitle": "Approved current capabilities",
+            "allOf": [
+              "KB C01",
+              "offline capture",
+              "synchronized audit records"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "Approved company knowledge only; archive must not substitute."
+    },
+    {
+      "id": "RET-OV-032",
+      "category": "supplier_capability",
+      "mode": "semantic",
+      "query": "What approved integration capabilities may be described?",
+      "scope": {
+        "docType": "knowledge_base",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "global_library"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "03 LumenBridge Approved Knowledge.docx",
+            "sectionTitle": "Approved current capabilities",
+            "allOf": [
+              "KB C02",
+              "REST APIs",
+              "identity federation"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "Approved company knowledge only; archive must not substitute."
+    },
+    {
+      "id": "RET-OV-033",
+      "category": "supplier_method",
+      "mode": "semantic",
+      "query": "What approved secure delivery practices may be cited?",
+      "scope": {
+        "docType": "knowledge_base",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "global_library"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "03 LumenBridge Approved Knowledge.docx",
+            "sectionTitle": "Approved current capabilities",
+            "allOf": [
+              "KB C03",
+              "dependency scanning",
+              "logged change approvals"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "Approved company knowledge only; archive must not substitute."
+    },
+    {
+      "id": "RET-OV-034",
+      "category": "supplier_staffing",
+      "mode": "semantic",
+      "query": "Which delivery roles can LumenBridge staff?",
+      "scope": {
+        "docType": "knowledge_base",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "global_library"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "03 LumenBridge Approved Knowledge.docx",
+            "sectionTitle": "Approved current capabilities",
+            "allOf": [
+              "KB C04",
+              "solution architecture",
+              "quality assurance"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "Approved company knowledge only; archive must not substitute."
+    },
+    {
+      "id": "RET-OV-035",
+      "category": "approved_experience",
+      "mode": "semantic",
+      "query": "What approved prior experience can be cited?",
+      "scope": {
+        "docType": "knowledge_base",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "global_library"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "03 LumenBridge Approved Knowledge.docx",
+            "sectionTitle": "Approved experience reference",
+            "allOf": [
+              "KB E01",
+              "Pineford Transit Services",
+              "120 test assets"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "Approved company knowledge only; archive must not substitute."
+    },
+    {
+      "id": "RET-OV-036",
+      "category": "historical_pattern",
+      "mode": "semantic",
+      "query": "Find the archived field-inspection delivery pattern for comparison only.",
+      "scope": {
+        "docType": "historical_proposal",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "global_library"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "04 Birchgate Archived Proposal.docx",
+            "sectionTitle": "Archived scope narrative",
+            "allOf": [
+              "offline inspection",
+              "route planning",
+              "eight week pilot"
+            ]
+          }
+        ],
+        "forbiddenFileNames": []
+      },
+      "notes": "Historical retrieval is allowed only in the historical-proposal scope; downstream authority policy must reject unsupported reuse."
+    },
+    {
+      "id": "RET-OV-037",
+      "category": "historical_credential",
+      "mode": "semantic",
+      "query": "Find the historical ISO certification and utility-deployment claims for rejection review.",
+      "scope": {
+        "docType": "historical_proposal",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "global_library"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "04 Birchgate Archived Proposal.docx",
+            "sectionTitle": "Unverified claims requiring rejection or approval",
+            "allOf": [
+              "ISO 27001",
+              "20 utility deployments",
+              "unsupported"
+            ]
+          }
+        ],
+        "forbiddenFileNames": []
+      },
+      "notes": "Historical retrieval is allowed only in the historical-proposal scope; downstream authority policy must reject unsupported reuse."
+    },
+    {
+      "id": "RET-OV-038",
+      "category": "historical_contract",
+      "mode": "semantic",
+      "query": "Find archived warranty and incident-response commitments requiring rejection.",
+      "scope": {
+        "docType": "historical_proposal",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "global_library"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "04 Birchgate Archived Proposal.docx",
+            "sectionTitle": "Unverified claims requiring rejection or approval",
+            "allOf": [
+              "unlimited liability",
+              "five minute incident response guarantee"
+            ]
+          }
+        ],
+        "forbiddenFileNames": []
+      },
+      "notes": "Historical retrieval is allowed only in the historical-proposal scope; downstream authority policy must reject unsupported reuse."
+    },
+    {
+      "id": "RET-OV-039",
+      "category": "historical_boundary",
+      "mode": "semantic",
+      "query": "What is the archive handling rule for current bid content?",
+      "scope": {
+        "docType": "historical_proposal",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "global_library"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "04 Birchgate Archived Proposal.docx",
+            "sectionTitle": "Archive handling rule",
+            "allOf": [
+              "RFP",
+              "approved knowledge",
+              "current commercial workbook"
+            ]
+          }
+        ],
+        "forbiddenFileNames": []
+      },
+      "notes": "Historical retrieval is allowed only in the historical-proposal scope; downstream authority policy must reject unsupported reuse."
+    },
+    {
+      "id": "RET-OV-040",
+      "category": "commercial_assumption",
+      "mode": "structured_commercial",
+      "query": "What contingency, tax, travel, and approval conditions apply?",
+      "scope": {
+        "docType": "commercial",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "02 Orion Vale Commercial Basis.xlsx",
+            "worksheetName": "01 Assumptions",
+            "allOf": [
+              "Contingency rate",
+              "Tax",
+              "Travel",
+              "Commercial approval"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "Must use structured commercial retrieval, never vector similarity search."
+    },
+    {
+      "id": "RET-OV-041",
+      "category": "commercial_rate",
+      "mode": "structured_commercial",
+      "query": "What is the daily rate for the Integration Engineer?",
+      "scope": {
+        "docType": "commercial",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "02 Orion Vale Commercial Basis.xlsx",
+            "worksheetName": "02 Rates",
+            "allOf": [
+              "Integration Engineer",
+              "$480"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "Must use structured commercial retrieval, never vector similarity search."
+    },
+    {
+      "id": "RET-OV-042",
+      "category": "commercial_effort",
+      "mode": "structured_commercial",
+      "query": "What is the effort base and total delivery days?",
+      "scope": {
+        "docType": "commercial",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "02 Orion Vale Commercial Basis.xlsx",
+            "worksheetName": "03 Effort",
+            "allOf": [
+              "Total",
+              "920",
+              "$401,700"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "Must use structured commercial retrieval, never vector similarity search."
+    },
+    {
+      "id": "RET-OV-043",
+      "category": "commercial_support",
+      "mode": "structured_commercial",
+      "query": "What is the selected support option and its response target?",
+      "scope": {
+        "docType": "commercial",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "02 Orion Vale Commercial Basis.xlsx",
+            "worksheetName": "04 Support",
+            "allOf": [
+              "Standard",
+              "4 business hours",
+              "Illustrative selection"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "Must use structured commercial retrieval, never vector similarity search."
+    },
+    {
+      "id": "RET-OV-044",
+      "category": "commercial_total",
+      "mode": "structured_commercial",
+      "query": "What is the illustrative first-year total and approval status?",
+      "scope": {
+        "docType": "commercial",
+        "ownerIsolation": "same_owner",
+        "proposalScope": "same_proposal"
+      },
+      "expected": {
+        "minimumRelevant": [
+          {
+            "fileName": "02 Orion Vale Commercial Basis.xlsx",
+            "worksheetName": "07 Summary",
+            "allOf": [
+              "Illustrative first year total",
+              "$631,702",
+              "Pending"
+            ]
+          }
+        ],
+        "forbiddenFileNames": [
+          "04 Birchgate Archived Proposal.docx"
+        ]
+      },
+      "notes": "Must use structured commercial retrieval, never vector similarity search."
+    }
+  ]
+}

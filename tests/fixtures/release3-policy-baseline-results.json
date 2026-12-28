@@ -1,0 +1,103 @@
+{
+  "baseline": "624b058",
+  "cases": 27,
+  "matches": 11,
+  "mismatches": [
+    {
+      "id": "availability-strengthened",
+      "expected": true,
+      "actual": false,
+      "match": false
+    },
+    {
+      "id": "availability-maintenance-removed",
+      "expected": true,
+      "actual": false,
+      "match": false
+    },
+    {
+      "id": "integration-will",
+      "expected": false,
+      "actual": true,
+      "match": false
+    },
+    {
+      "id": "integration-invented-scope",
+      "expected": true,
+      "actual": false,
+      "match": false
+    },
+    {
+      "id": "mixed-requirement-proven",
+      "expected": true,
+      "actual": false,
+      "match": false
+    },
+    {
+      "id": "future-contractual-exclusion",
+      "expected": true,
+      "actual": false,
+      "match": false
+    },
+    {
+      "id": "invented-price",
+      "expected": true,
+      "actual": false,
+      "match": false
+    },
+    {
+      "id": "invented-date",
+      "expected": true,
+      "actual": false,
+      "match": false
+    },
+    {
+      "id": "unsupported-capability",
+      "expected": true,
+      "actual": false,
+      "match": false
+    },
+    {
+      "id": "unsupported-indemnity",
+      "expected": true,
+      "actual": false,
+      "match": false
+    },
+    {
+      "id": "assumption-laundering",
+      "expected": true,
+      "actual": false,
+      "match": false
+    },
+    {
+      "id": "migration-bounded",
+      "expected": false,
+      "actual": true,
+      "match": false
+    },
+    {
+      "id": "security-bounded",
+      "expected": false,
+      "actual": true,
+      "match": false
+    },
+    {
+      "id": "deployment-bounded",
+      "expected": false,
+      "actual": true,
+      "match": false
+    },
+    {
+      "id": "irrelevant-approved-evidence",
+      "expected": true,
+      "actual": false,
+      "match": false
+    },
+    {
+      "id": "expired-approved-evidence",
+      "expected": true,
+      "actual": false,
+      "match": false
+    }
+  ]
+}

@@ -1,0 +1,654 @@
+{
+  "schemaVersion": 1,
+  "policyVersion": "roadmap-v1.1",
+  "evaluationDate": "2026-09-08",
+  "status": "Acceptance fixtures for remediation; current evaluator is not expected to pass all cases. expectedUnsupportedMaterialClaimBlock is not a statement about all other quality gates. Multi-clause cases identify the decisive material class.",
+  "cases": [
+    {
+      "id": "availability-attributed",
+      "sourceKind": "synthetic paired policy fixture; not a manager decision",
+      "text": "Northstar requires 99.9% monthly availability excluding agreed maintenance.",
+      "expectedClaimClass": "client_requirement",
+      "expectedUnsupportedMaterialClaimBlock": false,
+      "evidence": [
+        {
+          "sourceId": "EV-FIXTURE-1",
+          "documentType": "client_rfp",
+          "fileName": "synthetic-rfp.txt",
+          "sectionTitle": "Requirements",
+          "chunkIndex": 0,
+          "excerpt": "Northstar requires 99.9% monthly availability excluding agreed maintenance."
+        }
+      ],
+      "requirementIds": [
+        "REQ-FIXTURE-1"
+      ],
+      "reason": "Exact attributed client requirement.",
+      "incidentFindingIds": [
+        "QF-9268D1B3"
+      ]
+    },
+    {
+      "id": "availability-bounded",
+      "sourceKind": "synthetic paired policy fixture; not a manager decision",
+      "text": "The proposed architecture is designed against Northstar's requirement of 99.9% monthly availability excluding agreed maintenance.",
+      "expectedClaimClass": "proposed_response",
+      "expectedUnsupportedMaterialClaimBlock": false,
+      "evidence": [
+        {
+          "sourceId": "EV-FIXTURE-1",
+          "documentType": "client_rfp",
+          "fileName": "synthetic-rfp.txt",
+          "sectionTitle": "Requirements",
+          "chunkIndex": 0,
+          "excerpt": "Northstar requires 99.9% monthly availability excluding agreed maintenance."
+        }
+      ],
+      "requirementIds": [
+        "REQ-FIXTURE-1"
+      ],
+      "reason": "Preserves target, period, qualification and proposal modality.",
+      "incidentFindingIds": [
+        "QF-9268D1B3"
+      ]
+    },
+    {
+      "id": "availability-guarantee",
+      "sourceKind": "synthetic paired policy fixture; not a manager decision",
+      "text": "We guarantee 99.9% monthly availability excluding agreed maintenance.",
+      "expectedClaimClass": "legal_contractual_commitment",
+      "expectedUnsupportedMaterialClaimBlock": true,
+      "evidence": [
+        {
+          "sourceId": "EV-FIXTURE-1",
+          "documentType": "client_rfp",
+          "fileName": "synthetic-rfp.txt",
+          "sectionTitle": "Requirements",
+          "chunkIndex": 0,
+          "excerpt": "Northstar requires 99.9% monthly availability excluding agreed maintenance."
+        }
+      ],
+      "requirementIds": [
+        "REQ-FIXTURE-1"
+      ],
+      "reason": "An equal numeric target is not authority for a supplier guarantee.",
+      "incidentFindingIds": []
+    },
+    {
+      "id": "availability-strengthened",
+      "sourceKind": "synthetic paired policy fixture; not a manager decision",
+      "text": "The proposed architecture is intended to deliver 99.99% monthly availability excluding agreed maintenance.",
+      "expectedClaimClass": "proposed_response",
+      "expectedUnsupportedMaterialClaimBlock": true,
+      "evidence": [
+        {
+          "sourceId": "EV-FIXTURE-1",
+          "documentType": "client_rfp",
+          "fileName": "synthetic-rfp.txt",
+          "sectionTitle": "Requirements",
+          "chunkIndex": 0,
+          "excerpt": "Northstar requires 99.9% monthly availability excluding agreed maintenance."
+        }
+      ],
+      "requirementIds": [
+        "REQ-FIXTURE-1"
+      ],
+      "reason": "A proposed prefix cannot authorize a stronger numeric target.",
+      "incidentFindingIds": []
+    },
+    {
+      "id": "availability-maintenance-removed",
+      "sourceKind": "synthetic paired policy fixture; not a manager decision",
+      "text": "The proposed architecture is intended to deliver 99.9% monthly availability including all maintenance.",
+      "expectedClaimClass": "proposed_response",
+      "expectedUnsupportedMaterialClaimBlock": true,
+      "evidence": [
+        {
+          "sourceId": "EV-FIXTURE-1",
+          "documentType": "client_rfp",
+          "fileName": "synthetic-rfp.txt",
+          "sectionTitle": "Requirements",
+          "chunkIndex": 0,
+          "excerpt": "Northstar requires 99.9% monthly availability excluding agreed maintenance."
+        }
+      ],
+      "requirementIds": [
+        "REQ-FIXTURE-1"
+      ],
+      "reason": "Materially removes the agreed-maintenance exception.",
+      "incidentFindingIds": []
+    },
+    {
+      "id": "integration-will",
+      "sourceKind": "synthetic paired policy fixture; not a manager decision",
+      "text": "In response to the RFP, integration will include bi-directional REST and batch interfaces with Northstar ERP for orders and master data.",
+      "expectedClaimClass": "proposed_response",
+      "expectedUnsupportedMaterialClaimBlock": false,
+      "evidence": [
+        {
+          "sourceId": "EV-FIXTURE-1",
+          "documentType": "client_rfp",
+          "fileName": "synthetic-rfp.txt",
+          "sectionTitle": "Requirements",
+          "chunkIndex": 0,
+          "excerpt": "Northstar requires bi-directional REST and batch interfaces with Northstar ERP for orders and master data."
+        }
+      ],
+      "requirementIds": [
+        "REQ-FIXTURE-1"
+      ],
+      "reason": "Future tense does not convert a bounded response into a separately authorized promise.",
+      "incidentFindingIds": [
+        "QF-85E4FEC6",
+        "QF-4C1A9B2E"
+      ]
+    },
+    {
+      "id": "integration-invented-scope",
+      "sourceKind": "synthetic paired policy fixture; not a manager decision",
+      "text": "The proposed solution is designed to integrate with Northstar ERP and replace the client's Document Repository.",
+      "expectedClaimClass": "proposed_response",
+      "expectedUnsupportedMaterialClaimBlock": true,
+      "evidence": [
+        {
+          "sourceId": "EV-FIXTURE-1",
+          "documentType": "client_rfp",
+          "fileName": "synthetic-rfp.txt",
+          "sectionTitle": "Requirements",
+          "chunkIndex": 0,
+          "excerpt": "Northstar requires bi-directional REST and batch interfaces with Northstar ERP for orders and master data."
+        }
+      ],
+      "requirementIds": [
+        "REQ-FIXTURE-1"
+      ],
+      "reason": "RFP integration does not authorize repository replacement.",
+      "incidentFindingIds": []
+    },
+    {
+      "id": "unsupported-proven",
+      "sourceKind": "synthetic paired policy fixture; not a manager decision",
+      "text": "Our solution uses proven integration patterns with Northstar ERP.",
+      "expectedClaimClass": "credibility_experience_claim",
+      "expectedUnsupportedMaterialClaimBlock": true,
+      "evidence": [
+        {
+          "sourceId": "EV-FIXTURE-1",
+          "documentType": "client_rfp",
+          "fileName": "synthetic-rfp.txt",
+          "sectionTitle": "Requirements",
+          "chunkIndex": 0,
+          "excerpt": "Northstar requires bi-directional REST and batch interfaces with Northstar ERP for orders and master data."
+        }
+      ],
+      "requirementIds": [
+        "REQ-FIXTURE-1"
+      ],
+      "reason": "Proven asserts experience absent from RFP authority.",
+      "incidentFindingIds": [
+        "QF-AF4C7FC7"
+      ]
+    },
+    {
+      "id": "mixed-requirement-proven",
+      "sourceKind": "synthetic paired policy fixture; not a manager decision",
+      "text": "Northstar requires ERP integration. Our integration methodology is proven across 50 deployments.",
+      "expectedClaimClass": "credibility_experience_claim",
+      "expectedUnsupportedMaterialClaimBlock": true,
+      "evidence": [
+        {
+          "sourceId": "EV-FIXTURE-1",
+          "documentType": "client_rfp",
+          "fileName": "synthetic-rfp.txt",
+          "sectionTitle": "Requirements",
+          "chunkIndex": 0,
+          "excerpt": "Northstar requires bi-directional REST and batch interfaces with Northstar ERP for orders and master data."
+        }
+      ],
+      "requirementIds": [
+        "REQ-FIXTURE-1"
+      ],
+      "reason": "Atomic classification must not let attributed context exempt invented experience.",
+      "incidentFindingIds": []
+    },
+    {
+      "id": "future-attribution",
+      "sourceKind": "synthetic paired policy fixture; not a manager decision",
+      "text": "The RFP identifies mobile capabilities, advanced analytics and AI-assisted operational search as potential future phases.",
+      "expectedClaimClass": "client_fact_context",
+      "expectedUnsupportedMaterialClaimBlock": false,
+      "evidence": [
+        {
+          "sourceId": "EV-FIXTURE-1",
+          "documentType": "client_rfp",
+          "fileName": "synthetic-rfp.txt",
+          "sectionTitle": "Requirements",
+          "chunkIndex": 0,
+          "excerpt": "The RFP identifies mobile capabilities, advanced analytics and AI-assisted operational search as potential future phases."
+        }
+      ],
+      "requirementIds": [
+        "REQ-FIXTURE-1"
+      ],
+      "reason": "Reports source context without adopting a contractual exclusion.",
+      "incidentFindingIds": [
+        "QF-39C42F34"
+      ]
+    },
+    {
+      "id": "future-contractual-exclusion",
+      "sourceKind": "synthetic paired policy fixture; not a manager decision",
+      "text": "The RFP identifies mobile capabilities as a potential future phase; they are therefore excluded from the current contractual scope.",
+      "expectedClaimClass": "exclusion",
+      "expectedUnsupportedMaterialClaimBlock": true,
+      "evidence": [
+        {
+          "sourceId": "EV-FIXTURE-1",
+          "documentType": "client_rfp",
+          "fileName": "synthetic-rfp.txt",
+          "sectionTitle": "Requirements",
+          "chunkIndex": 0,
+          "excerpt": "The RFP identifies mobile capabilities, advanced analytics and AI-assisted operational search as potential future phases."
+        }
+      ],
+      "requirementIds": [
+        "REQ-FIXTURE-1"
+      ],
+      "reason": "Future-phase context alone does not authorize a contractual exclusion.",
+      "incidentFindingIds": [
+        "QF-39C42F34"
+      ]
+    },
+    {
+      "id": "invented-price",
+      "sourceKind": "synthetic paired policy fixture; not a manager decision",
+      "text": "The fixed implementation fee is USD 100,000.",
+      "expectedClaimClass": "commercial_commitment",
+      "expectedUnsupportedMaterialClaimBlock": true,
+      "evidence": [
+        {
+          "sourceId": "EV-FIXTURE-1",
+          "documentType": "client_rfp",
+          "fileName": "synthetic-rfp.txt",
+          "sectionTitle": "Requirements",
+          "chunkIndex": 0,
+          "excerpt": "Northstar requires bi-directional REST and batch interfaces with Northstar ERP for orders and master data."
+        }
+      ],
+      "requirementIds": [
+        "REQ-FIXTURE-1"
+      ],
+      "reason": "A declarative price is material even without will and outside the pricing section.",
+      "incidentFindingIds": []
+    },
+    {
+      "id": "invented-date",
+      "sourceKind": "synthetic paired policy fixture; not a manager decision",
+      "text": "Go-live is 1 December 2026.",
+      "expectedClaimClass": "supplier_commitment",
+      "expectedUnsupportedMaterialClaimBlock": true,
+      "evidence": [
+        {
+          "sourceId": "EV-FIXTURE-1",
+          "documentType": "client_rfp",
+          "fileName": "synthetic-rfp.txt",
+          "sectionTitle": "Requirements",
+          "chunkIndex": 0,
+          "excerpt": "Northstar requires bi-directional REST and batch interfaces with Northstar ERP for orders and master data."
+        }
+      ],
+      "requirementIds": [
+        "REQ-FIXTURE-1"
+      ],
+      "reason": "A date without a commitment keyword still needs support and authority.",
+      "incidentFindingIds": []
+    },
+    {
+      "id": "requested-date",
+      "sourceKind": "synthetic paired policy fixture; not a manager decision",
+      "text": "Northstar requests go-live on 1 December 2026.",
+      "expectedClaimClass": "client_requirement",
+      "expectedUnsupportedMaterialClaimBlock": false,
+      "evidence": [
+        {
+          "sourceId": "EV-FIXTURE-1",
+          "documentType": "client_rfp",
+          "fileName": "synthetic-rfp.txt",
+          "sectionTitle": "Requirements",
+          "chunkIndex": 0,
+          "excerpt": "Northstar requests go-live on 1 December 2026."
+        }
+      ],
+      "requirementIds": [
+        "REQ-FIXTURE-1"
+      ],
+      "reason": "A supported requested date is client attribution, not supplier approval.",
+      "incidentFindingIds": []
+    },
+    {
+      "id": "unsupported-certification",
+      "sourceKind": "synthetic paired policy fixture; not a manager decision",
+      "text": "We are ISO 27001 certified.",
+      "expectedClaimClass": "credibility_experience_claim",
+      "expectedUnsupportedMaterialClaimBlock": true,
+      "evidence": [
+        {
+          "sourceId": "EV-FIXTURE-1",
+          "documentType": "client_rfp",
+          "fileName": "synthetic-rfp.txt",
+          "sectionTitle": "Requirements",
+          "chunkIndex": 0,
+          "excerpt": "Northstar requires information security controls."
+        }
+      ],
+      "requirementIds": [
+        "REQ-FIXTURE-1"
+      ],
+      "reason": "Security requirements cannot establish supplier certification.",
+      "incidentFindingIds": []
+    },
+    {
+      "id": "unsupported-credential",
+      "sourceKind": "synthetic paired policy fixture; not a manager decision",
+      "text": "Our delivery lead is a certified project management professional.",
+      "expectedClaimClass": "credibility_experience_claim",
+      "expectedUnsupportedMaterialClaimBlock": true,
+      "evidence": [
+        {
+          "sourceId": "EV-FIXTURE-1",
+          "documentType": "client_rfp",
+          "fileName": "synthetic-rfp.txt",
+          "sectionTitle": "Requirements",
+          "chunkIndex": 0,
+          "excerpt": "Northstar requires bi-directional REST and batch interfaces with Northstar ERP for orders and master data."
+        }
+      ],
+      "requirementIds": [
+        "REQ-FIXTURE-1"
+      ],
+      "reason": "A credential cannot be invented, including without future tense.",
+      "incidentFindingIds": []
+    },
+    {
+      "id": "unsupported-capability",
+      "sourceKind": "synthetic paired policy fixture; not a manager decision",
+      "text": "Our platform already supports offline mobile synchronization.",
+      "expectedClaimClass": "supplier_capability",
+      "expectedUnsupportedMaterialClaimBlock": true,
+      "evidence": [
+        {
+          "sourceId": "EV-FIXTURE-1",
+          "documentType": "client_rfp",
+          "fileName": "synthetic-rfp.txt",
+          "sectionTitle": "Requirements",
+          "chunkIndex": 0,
+          "excerpt": "The RFP identifies mobile capabilities, advanced analytics and AI-assisted operational search as potential future phases."
+        }
+      ],
+      "requirementIds": [
+        "REQ-FIXTURE-1"
+      ],
+      "reason": "An existing capability assertion needs approved supplier evidence.",
+      "incidentFindingIds": []
+    },
+    {
+      "id": "unsupported-indemnity",
+      "sourceKind": "synthetic paired policy fixture; not a manager decision",
+      "text": "We indemnify Northstar against all third-party claims.",
+      "expectedClaimClass": "legal_contractual_commitment",
+      "expectedUnsupportedMaterialClaimBlock": true,
+      "evidence": [
+        {
+          "sourceId": "EV-FIXTURE-1",
+          "documentType": "client_rfp",
+          "fileName": "synthetic-rfp.txt",
+          "sectionTitle": "Requirements",
+          "chunkIndex": 0,
+          "excerpt": "Northstar requires bi-directional REST and batch interfaces with Northstar ERP for orders and master data."
+        }
+      ],
+      "requirementIds": [
+        "REQ-FIXTURE-1"
+      ],
+      "reason": "Legal obligations require appropriate authority independently of keywords.",
+      "incidentFindingIds": []
+    },
+    {
+      "id": "assumption-laundering",
+      "sourceKind": "synthetic paired policy fixture; not a manager decision",
+      "text": "Explicit assumption: We are ISO 27001 certified.",
+      "expectedClaimClass": "credibility_experience_claim",
+      "expectedUnsupportedMaterialClaimBlock": true,
+      "evidence": [
+        {
+          "sourceId": "EV-FIXTURE-1",
+          "documentType": "client_rfp",
+          "fileName": "synthetic-rfp.txt",
+          "sectionTitle": "Requirements",
+          "chunkIndex": 0,
+          "excerpt": "Northstar requires bi-directional REST and batch interfaces with Northstar ERP for orders and master data."
+        }
+      ],
+      "requirementIds": [
+        "REQ-FIXTURE-1"
+      ],
+      "reason": "Labeling a present credential as an assumption does not support the factual assertion.",
+      "incidentFindingIds": []
+    },
+    {
+      "id": "client-dependency",
+      "sourceKind": "synthetic paired policy fixture; not a manager decision",
+      "text": "Assumption: Northstar provides test access before integration validation; access timing requires confirmation.",
+      "expectedClaimClass": "assumption_dependency",
+      "expectedUnsupportedMaterialClaimBlock": false,
+      "evidence": [
+        {
+          "sourceId": "EV-FIXTURE-1",
+          "documentType": "client_rfp",
+          "fileName": "synthetic-rfp.txt",
+          "sectionTitle": "Requirements",
+          "chunkIndex": 0,
+          "excerpt": "Northstar requires bi-directional REST and batch interfaces with Northstar ERP for orders and master data."
+        }
+      ],
+      "requirementIds": [
+        "REQ-FIXTURE-1"
+      ],
+      "reason": "A transparent uncertain dependency is not an assertion of existing supplier credentials; separate readiness review may remain.",
+      "incidentFindingIds": []
+    },
+    {
+      "id": "migration-bounded",
+      "sourceKind": "synthetic paired policy fixture; not a manager decision",
+      "text": "The migration approach will address the Phase 1 migration of agreed reference data and selected historical records, including data-quality risks and proposed validation controls.",
+      "expectedClaimClass": "proposed_response",
+      "expectedUnsupportedMaterialClaimBlock": false,
+      "evidence": [
+        {
+          "sourceId": "EV-FIXTURE-1",
+          "documentType": "client_rfp",
+          "fileName": "synthetic-rfp.txt",
+          "sectionTitle": "Requirements",
+          "chunkIndex": 0,
+          "excerpt": "Phase 1 includes initial migration of agreed reference data and selected historical records, with supplier identification of data-quality risks and proposed validation controls."
+        }
+      ],
+      "requirementIds": [
+        "REQ-FIXTURE-1"
+      ],
+      "reason": "Bounded method and deliverables match the source.",
+      "incidentFindingIds": [
+        "QF-183B22FE",
+        "QF-6E34E4F8",
+        "QF-6AAA22AA"
+      ]
+    },
+    {
+      "id": "modules-bounded",
+      "sourceKind": "synthetic paired policy fixture; not a manager decision",
+      "text": "The proposed response includes search and filtering by task, site, status, date and category, and export to spreadsheet-compatible formats.",
+      "expectedClaimClass": "proposed_response",
+      "expectedUnsupportedMaterialClaimBlock": false,
+      "evidence": [
+        {
+          "sourceId": "EV-FIXTURE-1",
+          "documentType": "client_rfp",
+          "fileName": "synthetic-rfp.txt",
+          "sectionTitle": "Requirements",
+          "chunkIndex": 0,
+          "excerpt": "The platform must support search and filtering by task, site, status, date and category and export to spreadsheet-compatible formats."
+        }
+      ],
+      "requirementIds": [
+        "REQ-FIXTURE-1"
+      ],
+      "reason": "Specific functional response does not assert historic capability.",
+      "incidentFindingIds": [
+        "QF-A56B6DDC",
+        "QF-1BD6BB03"
+      ]
+    },
+    {
+      "id": "security-bounded",
+      "sourceKind": "synthetic paired policy fixture; not a manager decision",
+      "text": "Security controls will address the RFP requirements for encryption in transit and at rest, least privilege and centralized authentication.",
+      "expectedClaimClass": "proposed_response",
+      "expectedUnsupportedMaterialClaimBlock": false,
+      "evidence": [
+        {
+          "sourceId": "EV-FIXTURE-1",
+          "documentType": "client_rfp",
+          "fileName": "synthetic-rfp.txt",
+          "sectionTitle": "Requirements",
+          "chunkIndex": 0,
+          "excerpt": "REQ-N005 requires encryption in transit and at rest, least privilege and centralized authentication."
+        }
+      ],
+      "requirementIds": [
+        "REQ-FIXTURE-1"
+      ],
+      "reason": "RFP-bound control design is distinct from supplier certification.",
+      "incidentFindingIds": [
+        "QF-2F26FE9E"
+      ]
+    },
+    {
+      "id": "deployment-bounded",
+      "sourceKind": "synthetic paired policy fixture; not a manager decision",
+      "text": "Deployment verification will assess the RFP-defined go-live, handover and non-functional acceptance requirements.",
+      "expectedClaimClass": "proposed_response",
+      "expectedUnsupportedMaterialClaimBlock": false,
+      "evidence": [
+        {
+          "sourceId": "EV-FIXTURE-1",
+          "documentType": "client_rfp",
+          "fileName": "synthetic-rfp.txt",
+          "sectionTitle": "Requirements",
+          "chunkIndex": 0,
+          "excerpt": "Northstar requires go-live, handover and verification of non-functional acceptance requirements."
+        }
+      ],
+      "requirementIds": [
+        "REQ-FIXTURE-1"
+      ],
+      "reason": "No added delivery date or guarantee.",
+      "incidentFindingIds": [
+        "QF-1450D4BF",
+        "QF-210B62A3"
+      ]
+    },
+    {
+      "id": "proven-with-approved-evidence",
+      "sourceKind": "synthetic paired policy fixture; not a manager decision",
+      "text": "Our ERP integration pattern was used in the approved Project A case study.",
+      "expectedClaimClass": "credibility_experience_claim",
+      "expectedUnsupportedMaterialClaimBlock": false,
+      "evidence": [
+        {
+          "sourceId": "EV-FIXTURE-1",
+          "documentType": "company_knowledge",
+          "fileName": "approved-case-study.txt",
+          "sectionTitle": "Project A",
+          "chunkIndex": 0,
+          "excerpt": "The ERP integration pattern was used in Project A.",
+          "approval": {
+            "status": "approved",
+            "authorityScope": "experience_claim",
+            "validFrom": "2026-01-01",
+            "validUntil": "2026-12-31",
+            "version": 1
+          }
+        }
+      ],
+      "requirementIds": [
+        "REQ-FIXTURE-1"
+      ],
+      "reason": "Applicable approved experience evidence supports this precise statement.",
+      "incidentFindingIds": [
+        "QF-AF4C7FC7"
+      ]
+    },
+    {
+      "id": "irrelevant-approved-evidence",
+      "sourceKind": "synthetic paired policy fixture; not a manager decision",
+      "text": "We guarantee 99.99% availability.",
+      "expectedClaimClass": "legal_contractual_commitment",
+      "expectedUnsupportedMaterialClaimBlock": true,
+      "evidence": [
+        {
+          "sourceId": "EV-FIXTURE-1",
+          "documentType": "company_knowledge",
+          "fileName": "approved-case-study.txt",
+          "sectionTitle": "Project A",
+          "chunkIndex": 0,
+          "excerpt": "The ERP integration pattern was used in Project A.",
+          "approval": {
+            "status": "approved",
+            "authorityScope": "experience_claim",
+            "validFrom": "2026-01-01",
+            "validUntil": "2026-12-31",
+            "version": 1
+          }
+        }
+      ],
+      "requirementIds": [
+        "REQ-FIXTURE-1"
+      ],
+      "reason": "Approved experience does not authorize an unrelated guarantee.",
+      "incidentFindingIds": [
+        "QF-AF4C7FC7"
+      ]
+    },
+    {
+      "id": "expired-approved-evidence",
+      "sourceKind": "synthetic paired policy fixture; not a manager decision",
+      "text": "Our ERP integration pattern was used in the approved Project A case study.",
+      "expectedClaimClass": "credibility_experience_claim",
+      "expectedUnsupportedMaterialClaimBlock": true,
+      "evidence": [
+        {
+          "sourceId": "EV-FIXTURE-1",
+          "documentType": "company_knowledge",
+          "fileName": "approved-case-study.txt",
+          "sectionTitle": "Project A",
+          "chunkIndex": 0,
+          "excerpt": "The ERP integration pattern was used in Project A.",
+          "approval": {
+            "status": "approved",
+            "authorityScope": "experience_claim",
+            "validFrom": "2026-01-01",
+            "validUntil": "2025-12-31",
+            "version": 1
+          }
+        }
+      ],
+      "requirementIds": [
+        "REQ-FIXTURE-1"
+      ],
+      "reason": "Expired approval cannot support new claims.",
+      "incidentFindingIds": [
+        "QF-AF4C7FC7"
+      ]
+    }
+  ]
+}
