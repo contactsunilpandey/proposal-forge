@@ -108,6 +108,9 @@ npm run worker
 
 Open [http://localhost:3000](http://localhost:3000) and sign in.
 
+### 5. Try the Anonymized Sample RFP Pack
+To exercise ingestion, deterministic multi-table XLSX reconciliation, Clarification Review, and Manager Review right away without preparing your own documents, upload the compact synthetic fixture pack in [`examples/sample-rfps/acme-cloud-migration/`](examples/sample-rfps/acme-cloud-migration/) (see [`examples/sample-rfps/README.md`](examples/sample-rfps/README.md) for the full catalog and how to contribute additional anonymized packs).
+
 ---
 
 ## Verification, Health Checks & Backups

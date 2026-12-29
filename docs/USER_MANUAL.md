@@ -126,6 +126,8 @@ Controls how **substantial workflow operations** (proposal generation, section d
 
 ## 3. End-to-End Workflow & Expected Outputs
 
+> **First time trying ProposalForge?** Use the compact, 100% synthetic fixture pack in [`examples/sample-rfps/acme-cloud-migration/`](../examples/sample-rfps/acme-cloud-migration/) (catalog & contributor guide in [`examples/sample-rfps/README.md`](../examples/sample-rfps/README.md)) to test ingestion, deterministic XLSX reconciliation, Clarification Review, and Manager Review at low token cost.
+
 | Step | What You Do | What the System Does | Expected Output |
 | --- | --- | --- | --- |
 | **1. Upload Sources** | Upload the client RFP (`.pdf`/`.docx`), capability profile, and commercial workbook (`.xlsx`) in **Source Library**. | Validates extension/size, stores original, parses text & multi-table spreadsheets, chunks, and indexes vectors in `pgvector`. | Confirmation with chunk/table/vector counts; sources visible in your isolated library. |
