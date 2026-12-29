@@ -36,4 +36,12 @@ describe("proposal setup sequence", () => {
     fireEvent.submit(form);
     expect(onSubmit).toHaveBeenCalledOnce();
   });
+
+  it("accepts markdown sample files in the source picker", () => {
+    const { container } = renderWizard();
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    const fileInput = container.querySelector('input[type="file"]');
+    expect(fileInput?.getAttribute("accept")).toContain(".md");
+  });
 });
