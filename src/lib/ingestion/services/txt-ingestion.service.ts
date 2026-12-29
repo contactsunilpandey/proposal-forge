@@ -226,7 +226,7 @@ export class TxtIngestionService {
         }
 
         currentTitle =
-          trimmed;
+          trimmed.replace(/^#{1,6}\s+/, "");
 
         currentContent = [];
       } else {
@@ -259,6 +259,7 @@ export class TxtIngestionService {
     }
 
     const headingPatterns = [
+      /^#{1,6}\s+.+$/,            // # Markdown heading
       /^\d+(\.\d+)*\s+.+$/,       // 1 Scope, 1.2 Assumptions
       /^section\s+\d+/i,          // Section 3
       /^[A-Z][A-Z\s\d\-:&()]{3,}$/ // EXECUTIVE SUMMARY

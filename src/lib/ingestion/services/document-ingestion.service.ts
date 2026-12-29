@@ -101,6 +101,7 @@ export class DocumentIngestionService {
           break;
 
         case "txt":
+        case "md":
           document = await this.txt.ingest({
             ...input,
             documentId,
@@ -136,7 +137,7 @@ export class DocumentIngestionService {
 
   private getExtension(
     filename: string
-  ): DocumentType | "xls" {
+  ): DocumentType | "xls" | "md" {
     const extension =
       filename
         .toLowerCase()
@@ -148,7 +149,8 @@ export class DocumentIngestionService {
       extension !== "xlsx" &&
       extension !== "xls" &&
       extension !== "pdf" &&
-      extension !== "txt"
+      extension !== "txt" &&
+      extension !== "md"
     ) {
       throw new Error(
         `Unsupported file extension: .${extension}`
@@ -157,6 +159,7 @@ export class DocumentIngestionService {
 
     return extension as
       | DocumentType
-      | "xls";
+      | "xls"
+      | "md";
   }
 }
