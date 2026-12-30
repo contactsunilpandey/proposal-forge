@@ -74,9 +74,9 @@ export function createDocumentChunks(
         overlapCharacters
       );
 
-    const chunkId = randomUUID();
-
     for (const piece of pieces) {
+      const chunkId = randomUUID();
+
       chunks.push({
         id: chunkId,
 
