@@ -316,6 +316,7 @@ export function ProposalApp({ user }: { user: { displayName: string; email: stri
           ) : reviewing ? (
             <ReviewPage
               key={(active || w.proposalId) + kind}
+              proposalId={active || w.proposalId || undefined}
               workflow={w}
               kind={kind}
               summary={page === "workspace"}

@@ -9,6 +9,7 @@ import { Dialog } from "./Dialog";
 import { pendingSemanticPassageCount, semanticClassificationIssueCount, substantiveBlockingCount } from "@/lib/proposal/quality-actions";
 type Workflow = ReturnType<typeof useProposalWorkflow>;
 export function ReviewPage({
+  proposalId: explicitProposalId,
   workflow: w,
   kind,
   summary,
@@ -17,6 +18,7 @@ export function ReviewPage({
   onError,
   reload,
 }: {
+  proposalId?: string;
   workflow: Workflow;
   kind: "clarification" | "manager";
   summary: boolean;
@@ -25,6 +27,7 @@ export function ReviewPage({
   onError: (message: string) => void;
   reload: () => Promise<void>;
 }) {
+  const activeProposalId = explicitProposalId || w.proposalId || undefined;
   const initial = useMemo(
     () => ({
       ...emptyReviewDraft(),
@@ -48,7 +51,7 @@ export function ReviewPage({
     [invalid, setInvalid] = useState<string[]>([]);
   const operationLock = useRef(false);
   const r = useReviewDraft(
-    w.proposalId || undefined,
+    activeProposalId,
     kind,
     initial,
     String(revision),
@@ -262,8 +265,23 @@ export function ReviewPage({
         </section>
       ) : (
         <>
-          {!r.ready ? (
-            <p>Loading saved review…</p>
+          {r.loadError ? (
+            <section className="review-summary" role="alert">
+              <h2>Could not load saved review</h2>
+              <p>{r.loadError}</p>
+              <button
+                type="button"
+                className="primary"
+                onClick={() => setRevision((x) => x + 1)}
+              >
+                Retry
+              </button>
+            </section>
+          ) : !r.ready ? (
+            <div className="ui-activity-row">
+              <span className="ui-spinner" aria-hidden="true" />
+              <p style={{ margin: 0 }}>Loading saved review…</p>
+            </div>
           ) : kind === "clarification" ? (
           <ClarificationReview
             proposalId={w.proposalId || undefined}

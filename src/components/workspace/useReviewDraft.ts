@@ -19,23 +19,27 @@ export function useReviewDraft(
     [saved, setSaved] = useState<SavedReview>(),
     [basis, setBasis] = useState(""),
     [busy, setBusy] = useState(false),
-    [ready, setReady] = useState(false);
+    [ready, setReady] = useState(false),
+    [loadError, setLoadError] = useState("");
   const [baseline, setBaseline] = useState("");
   const initialRef = useRef(initial);
   useEffect(() => {
     initialRef.current = initial;
   }, [initial]);
   const dirty = ready && canonical(draft) !== baseline;
-  const load = useCallback(async () => {
+  const load = useCallback(async (signal?: AbortSignal) => {
     if (!id) return;
     setReady(false);
+    setLoadError("");
     const res = await fetch("/api/proposal/review", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ proposalId: id, kind, action: "load" }),
+      signal,
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error);
+    const data = await res.json().catch(() => ({}));
+    if (signal?.aborted) return;
+    if (!res.ok) throw new Error(data.error || `Failed to load saved review (HTTP ${res.status}).`);
     const next = data.saved?.draft || initialRef.current || emptyReviewDraft();
     setBasis(data.basis);
     setSaved(data.saved);
@@ -44,10 +48,18 @@ export function useReviewDraft(
     setReady(true);
   }, [id, kind]);
   useEffect(() => {
+    const controller = new AbortController();
     setReady(false);
+    setLoadError("");
     setSaved(undefined);
     setDraft(initialRef.current);
-    load().catch((e) => reportError(e.message));
+    load(controller.signal).catch((e) => {
+      if (controller.signal.aborted) return;
+      const message = e instanceof Error && e.message ? e.message : "Could not load saved review.";
+      setLoadError(message);
+      reportError(message);
+    });
+    return () => controller.abort();
   }, [load, revision, reportError]);
   useEffect(() => {
     if (!dirty) return;
@@ -88,5 +100,5 @@ export function useReviewDraft(
     window.addEventListener("keydown", saveShortcut);
     return () => window.removeEventListener("keydown", saveShortcut);
   });
-  return { draft, setDraft, saved, dirty, busy, ready, command, load };
+  return { draft, setDraft, saved, dirty, busy, ready, loadError, command, load };
 }
