@@ -227,7 +227,7 @@ export function AppSidebar({
         <button role="menuitem" onClick={() => { setMenu(undefined); setSelected(menuThread); setAction("remove"); }}>Remove from list</button>
         <button role="menuitem" className="danger-menu-item" onClick={() => { setMenu(undefined); setSelected(menuThread); setAction("delete"); }}>Delete permanently</button>
       </div>,
-      document.body,
+      document.querySelector(".proposal-app") ?? document.body,
     )}
   </>;
 }
