@@ -261,7 +261,8 @@ export function ProposalApp({ user }: { user: { displayName: string; email: stri
         {!global && (
           <WorkflowProgressBar
             progress={w.workflowRuntime.progress}
-            status={w.workflowRuntime.status}
+            status={w.isRunningWorkflow ? "running" : w.workflowRuntime.status}
+            fallbackMessage={w.statusMessage || w.workflowRuntime.message}
           />
         )}
         {!global && (
@@ -362,10 +363,21 @@ export function ProposalApp({ user }: { user: { displayName: string; email: stri
             </section>
           ) : (
             <section>
-              <h2>{w.workflowRuntime.status === "running" ? "Preparing your proposal for review" : w.workflowRuntime.status === "failed" ? "Proposal generation stopped" : "Start a proposal"}</h2>
+              <h2 className="ui-activity-row">
+                {(w.isRunningWorkflow || w.workflowRuntime.status === "running") && (
+                  <span className="ui-spinner" aria-hidden="true" />
+                )}
+                <span>
+                  {w.isRunningWorkflow || w.workflowRuntime.status === "running"
+                    ? "Preparing your proposal for review"
+                    : w.workflowRuntime.status === "failed"
+                      ? "Proposal generation stopped"
+                      : "Start a proposal"}
+                </span>
+              </h2>
               <p>
-                {w.workflowRuntime.status === "running" || w.workflowRuntime.status === "failed"
-                  ? w.workflowRuntime.message || w.statusMessage
+                {w.isRunningWorkflow || w.workflowRuntime.status === "running" || w.workflowRuntime.status === "failed"
+                  ? w.workflowRuntime.message || w.statusMessage || "Analyzing uploaded documents and preparing workflow stages…"
                   : "Attach an RFP and optional cost sheet, then describe the proposal you need."}
               </p>
             </section>
@@ -394,13 +406,24 @@ export function ProposalApp({ user }: { user: { displayName: string; email: stri
           {right ? "›" : "‹"}
         </button>
       </aside>
-      {busy && (
-        <Dialog
-          title={w.isUploading ? "Uploading documents" : "Workflow activity"}
-          blocking
-        >
-          <p>{w.statusMessage || "Loading proposal…"}</p>
-          <p>Please wait. Your saved review remains available.</p>
+      {w.isUploading && (
+        <Dialog title="Uploading documents" blocking>
+          <div className="ui-activity-row">
+            <span className="ui-spinner" aria-hidden="true" />
+            <p style={{ margin: 0 }}>
+              {w.statusMessage || "Uploading and indexing source documents…"}
+            </p>
+          </div>
+          <div
+            className="ui-progress-track"
+            role="progressbar"
+            aria-label="Uploading documents"
+          >
+            <div className="ui-progress-indeterminate" />
+          </div>
+          <p className="ui-muted">
+            Please wait while your files are parsed, chunked, and embedded.
+          </p>
         </Dialog>
       )}
       {pending && (

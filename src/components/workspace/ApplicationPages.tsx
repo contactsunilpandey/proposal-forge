@@ -182,7 +182,20 @@ export function ApplicationPages({
       <p role="status">{notice}</p>
       {uploading && (
         <Dialog title="Uploading company documents" blocking>
-          <p>Processing the selected documents. Please wait.</p>
+          <div className="ui-activity-row">
+            <span className="ui-spinner" aria-hidden="true" />
+            <p style={{ margin: 0 }}>
+              Processing, chunking, and embedding the selected documents…
+            </p>
+          </div>
+          <div
+            className="ui-progress-track"
+            role="progressbar"
+            aria-label="Uploading company documents"
+          >
+            <div className="ui-progress-indeterminate" />
+          </div>
+          <p className="ui-muted">Please wait until indexing completes.</p>
         </Dialog>
       )}
       <div className="library-filters"><label>Search<input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search file names"/></label><label>Type<select value={typeFilter} onChange={e=>setTypeFilter(e.target.value)}><option value="all">All types</option><option value="knowledge_base">Company knowledge</option><option value="commercial">Commercial reference</option><option value="historical_proposal">Historical proposal</option></select></label><label>Status<select value={archiveFilter} onChange={e=>setArchiveFilter(e.target.value)}><option value="active">Active</option><option value="archived">Archived</option><option value="all">All</option></select></label></div>

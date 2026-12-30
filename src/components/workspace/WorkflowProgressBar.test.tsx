@@ -86,4 +86,18 @@ describe("WorkflowProgressBar", () => {
     );
     expect(screen.getByText("Paused at 57% — Generating section 6 of 14: Architecture")).toBeTruthy();
   });
+
+  it("renders an indeterminate progress bar immediately while running before first checkpoint", () => {
+    render(
+      <WorkflowProgressBar
+        status="running"
+        progress={null}
+        fallbackMessage="Analyzing RFP requirements…"
+      />,
+    );
+
+    expect(screen.getByText("Analyzing RFP requirements…")).toBeTruthy();
+    const bar = screen.getByRole("progressbar");
+    expect(bar.getAttribute("aria-valuenow")).toBeNull();
+  });
 });
