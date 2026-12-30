@@ -3,6 +3,7 @@ import path from "path";
 import { describe, expect, it } from "vitest";
 import { reconcileCommercialTables } from "@/lib/costing/commercial-reconciliation";
 import type { CostingSourceTable } from "@/lib/costing/commercial-costing.repository";
+import { createDocumentChunks } from "./chunking/document-chunker";
 import { parseXlsx } from "./parsers/xlsx-parser";
 import { DocumentIngestionService } from "./services/document-ingestion.service";
 import { validateUploadedFile } from "./upload-validation";
@@ -69,6 +70,13 @@ describe("anonymized sample RFP fixture packs", () => {
           expect(result.success, `Failed to ingest ${packName}/${fileName}: ${result.error}`).toBe(true);
           expect(result.document).toBeDefined();
           expect(result.document!.textBlocks.length).toBeGreaterThan(0);
+
+          const chunks = createDocumentChunks(result.document!, {
+            maxCharacters: 1000,
+            overlapCharacters: 200,
+          });
+          expect(chunks.length).toBeGreaterThan(0);
+          expect(new Set(chunks.map((chunk) => chunk.id)).size).toBe(chunks.length);
         }
       });
 
