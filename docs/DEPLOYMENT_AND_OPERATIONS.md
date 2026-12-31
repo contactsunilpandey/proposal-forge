@@ -114,6 +114,7 @@ curl -sS -i http://localhost:3000/api/health
 ### Logs & Cost Observability
 - **Redacted Logs:** Structured JSONL in `logs/application-YYYY-MM-DD-PID.jsonl` (correlate by `jobId`, `proposalId`, and `correlationId`). Prompts, source text, and credentials are stripped by allowlist.
 - **LLM Usage & Spend:** Inspect `llm_workflow_usage_summary` in PostgreSQL or query `/api/observability/usage` (authenticated).
+- **Optional LangSmith Tracing:** LangChain/LangGraph natively honor `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT`, and `LANGSMITH_ENDPOINT` when set in `.env.local` (see `.env.example`). Leave `LANGSMITH_TRACING="false"` (or unset) in `AI_LOCAL_ONLY="true"` or strict-privacy deployments so trace payloads are never sent to external LangSmith endpoints.
 
 ---
 
