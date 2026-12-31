@@ -9,6 +9,7 @@ Every pack is intentionally **compact and high-signal** so contributors can run 
 | Pack | Domain | Files | Deliberate HITL Triggers |
 | --- | --- | --- | --- |
 | [`acme-cloud-migration/`](./acme-cloud-migration/) | Retail Order Management & Analytics Cloud Modernization | `sample-rfp-acme-cloud.md`, `sample-company-profile-northstar.md`, `sample-commercials-acme-cloud.xlsx` | 3 RFP ambiguities (EU data residency, legacy ERP cutover scope, support hours) + 2 supplier capability/SLA boundaries (no ISO 27701; 99.95% / 15-min P1 SLA requires VP approval). |
+| [`manufacturing-telemetry/`](./manufacturing-telemetry/) | Manufacturing / hybrid IoT telemetry | `client-rfp.md`, `supplier-profile.md`, `commercials.xlsx` | Unresolved gateway ownership and retention; hardware excluded; enhanced support requires approval. |
 
 ## Contributing a New Anonymized Sample Pack
 
