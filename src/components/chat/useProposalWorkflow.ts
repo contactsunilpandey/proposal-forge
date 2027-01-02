@@ -20,6 +20,7 @@ import type {
   EditorialReviewReport,
 } from "@/lib/proposal/editorial-review";
 import type { WorkflowProgress } from "@/lib/workflow/workflow-progress";
+import type { WorkflowExecutionState } from "@/lib/workflow/workflow-status";
 
 export interface Message {
   id?: string;
@@ -50,6 +51,7 @@ interface IngestResponse {
 export interface WorkflowRuntimeState {
   status:
     "not_started" | "running" | "waiting_for_input" | "failed" | "completed";
+  executionState?: WorkflowExecutionState;
   currentNode?: string | null;
   message?: string;
   waitingFor?: "clarifications" | "manager_review" | null;

@@ -13,6 +13,17 @@ export interface WorkflowReviewProgress {
   total: number;
 }
 
+export interface WorkflowLiveActivity {
+  completedCalls: number;
+  failedCalls: number;
+  lastNode: string | null;
+  lastSection: string | null;
+  lastModel: string | null;
+  lastStatus: string | null;
+  lastErrorCode: string | null;
+  lastEventAt: string | null;
+}
+
 export interface WorkflowProgress {
   /** Integer 0..100, derived strictly from persisted LangGraph checkpoint state. */
   percent: number;
@@ -20,6 +31,7 @@ export interface WorkflowProgress {
   currentNode: string | null;
   sectionProgress: WorkflowSectionProgress | null;
   reviewProgress: WorkflowReviewProgress | null;
+  liveActivity?: WorkflowLiveActivity | null;
   lastCheckpointId: string | null;
   lastCheckpointAt: string | null;
   activeModel: string | null;
@@ -43,6 +55,7 @@ export interface DeriveWorkflowProgressInput {
   lastCheckpointAt?: string | null;
   activeModel?: string | null;
   startedAt?: string | null;
+  liveActivity?: WorkflowLiveActivity | null;
 }
 
 function sectionHasContent(section: ProposalDraft[string] | undefined): boolean {
@@ -91,6 +104,7 @@ export function deriveWorkflowProgress(input: DeriveWorkflowProgressInput): Work
     lastCheckpointAt: input.lastCheckpointAt ?? null,
     activeModel: input.activeModel ?? null,
     startedAt: input.startedAt ?? null,
+    ...(input.liveActivity ? { liveActivity: input.liveActivity } : {}),
   };
 
   if (!input.hasState) {
