@@ -3,12 +3,15 @@ import { NextRequest, NextResponse } from "next/server";
 import { getCompiledGraph } from "@/lib/workflow/graph";
 import {
   deriveWorkflowStatus,
+  interruptedRunError,
   isHumanInputNode,
   resolveWorkflowError,
   workflowStatusMessage,
 } from "@/lib/workflow/workflow-status";
 import type { WorkflowErrorState } from "@/lib/workflow/workflow-status";
 import { authErrorResponse, requireProposalAccess } from "@/lib/auth/session";
+import { pool } from "@/lib/db";
+import { isProposalExecutionLocked } from "@/lib/workflow/action-lock";
 
 type StageState = Record<string, unknown> & {
   exportUrl?: string;
@@ -38,16 +41,26 @@ export async function GET(req: NextRequest) {
     const config = { configurable: { thread_id: threadId } };
 
     const history = [];
-    const current = await graph.getState(config);
+    const [current, isDirectActive, activeJobResult] = await Promise.all([
+      graph.getState(config),
+      isProposalExecutionLocked(pool, threadId),
+      pool
+        .query("SELECT 1 FROM workflow_jobs WHERE proposal_id=$1 AND status IN ('queued','running') LIMIT 1", [threadId])
+        .catch((error: { code?: string }) => (error.code === "42P01" ? { rowCount: 0 } : Promise.reject(error))),
+    ]);
     const currentValues = (current.values || {}) as StageState;
     const currentNode = current.next?.[0] || "END";
-    const workflowError = resolveWorkflowError(currentValues.workflowError, current.tasks, current.createdAt);
+    const savedError = resolveWorkflowError(currentValues.workflowError, current.tasks, current.createdAt);
+    const hasActiveExecution = isDirectActive || Boolean(activeJobResult.rowCount);
     const runStatus = deriveWorkflowStatus({
       hasState: Object.keys(currentValues).length > 0,
       nextNodes: current.next,
       exportUrl: currentValues.exportUrl,
-      error: workflowError,
+      error: savedError,
+      hasActiveExecution,
     });
+    const workflowError =
+      savedError || (runStatus === "failed" && !hasActiveExecution ? interruptedRunError(currentNode, current.createdAt) : null);
 
     history.push({
       checkpointId: current.config.configurable?.checkpoint_id,

@@ -476,9 +476,14 @@ async function handleWorkflowAction(req: Request) {
         if (existingState.next?.[0] === "retrieveCompanyKnowledgeNode" || existingState.next?.[0] === "managerReviewGateNode") {
           return NextResponse.json(responseFromSnapshot(existingState));
         }
-        // A failed background attempt can leave an executable next node even
-        // when its task error is unavailable in a newly loaded checkpoint.
-        if (!failedAttempt.rowCount || !existingState.next?.length) {
+        // Allow resuming an interrupted automated stage (e.g., direct server
+        // restart mid-node or failed background worker) because the advisory
+        // lock guarantees no other run is currently executing for this thread.
+        const hasInterruptedAutomatedNode = Boolean(existingState.next?.length);
+        if (!failedAttempt.rowCount && !hasInterruptedAutomatedNode) {
+          return NextResponse.json({ error: "This workflow is not in a retryable failed state.", requestId }, { status: 409 });
+        }
+        if (!existingState.next?.length) {
           return NextResponse.json({ error: "This workflow is not in a retryable failed state.", requestId }, { status: 409 });
         }
       }

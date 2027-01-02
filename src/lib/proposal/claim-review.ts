@@ -430,11 +430,26 @@ export async function reviewClaims(draft: ProposalDraft, evidence: EvidenceRefer
         markIndividualFailure(input, "invalid_output");
       }
     };
+    const PROVIDER_OUTAGE_CATEGORIES = new Set(["provider_unavailable", "provider_rate_limit", "provider_timeout"]);
+    const MAX_CONSECUTIVE_PROVIDER_FAILURES = 2;
+    let consecutiveProviderFailures = 0;
+    let providerAborted = false;
+
+    const batchConcurrency = (() => {
+      const explicit = Number.parseInt(process.env.CLAIM_REVIEW_CONCURRENCY || "", 10);
+      if (Number.isInteger(explicit) && explicit > 0) return Math.min(6, explicit);
+      if (process.env.NODE_ENV === "test") return 1;
+      const isLocal = ["lmstudio", "ollama"].includes((process.env.AI_PROVIDER || "").toLowerCase()) &&
+        (process.env.AI_LOCAL_ONLY || "false").toLowerCase() === "true";
+      return isLocal ? 1 : 3;
+    })();
+
     const reviewGroup = async (group: ClaimReviewInput[]): Promise<void> => {
-      if (calls >= maximumCalls || reviewer.isStopped?.()) { incomplete = true; return; }
+      if (calls >= maximumCalls || reviewer.isStopped?.() || providerAborted) { incomplete = true; return; }
       calls += 1;
       try {
         const raw = await batchReviewer(group);
+        consecutiveProviderFailures = 0;
         const legacy = claimAssessmentBatchSchema.safeParse(raw);
         const current = legacy.success ? legacy : claimClassificationBatchSchema.safeParse(raw);
         if (!current.success) { batchDiagnostics.schemaFailures += 1; throw current.error; }
@@ -460,10 +475,27 @@ export async function reviewClaims(draft: ProposalDraft, evidence: EvidenceRefer
         for (let index = 0; index < individualRetries.length; index += 4) {
           await Promise.all(individualRetries.slice(index, index + 4).map(reviewIndividually));
         }
-      } catch {
+      } catch (error) {
         if (reviewer.isStopped?.()) { incomplete = true; return; }
-        // A batch-level failure is not evidence that every contained passage is
-        // invalid. Split it and isolate only the passage that actually fails.
+        const category = errorCategory(error);
+        if (PROVIDER_OUTAGE_CATEGORIES.has(category)) {
+          // Do not recursively split a batch when the upstream provider itself
+          // is unavailable, rate-limited, or timing out — splitting multiplies
+          // failing calls and retries. Fail fast after consecutive outages.
+          consecutiveProviderFailures += 1;
+          incomplete = true;
+          for (const input of group) {
+            failureReasons[input.passage.location] = `Semantic review paused (${category}).`;
+            failureKinds[input.passage.location] = "provider_error";
+          }
+          if (consecutiveProviderFailures >= MAX_CONSECUTIVE_PROVIDER_FAILURES) {
+            providerAborted = true;
+          }
+          return;
+        }
+        // A batch-level schema/content failure is not evidence that every
+        // contained passage is invalid. Split it and isolate only the passage
+        // that actually fails.
         if (group.length > 1 && calls < maximumCalls) {
           const middle = Math.ceil(group.length / 2);
           await reviewGroup(group.slice(0, middle));
@@ -476,14 +508,26 @@ export async function reviewClaims(draft: ProposalDraft, evidence: EvidenceRefer
         }
       }
     };
-    for (const group of batches) {
-      if (calls >= maximumCalls || reviewer.isStopped?.()) { incomplete = true; break; }
-      await reviewGroup(group);
+    for (let index = 0; index < batches.length; index += batchConcurrency) {
+      if (calls >= maximumCalls || reviewer.isStopped?.() || providerAborted) { incomplete = true; break; }
+      const remainingBudget = Math.max(0, maximumCalls - calls);
+      const waveSize = Math.min(batchConcurrency, remainingBudget);
+      if (waveSize <= 0) { incomplete = true; break; }
+      const wave = batches.slice(index, index + waveSize);
+      if (wave.length === 1) {
+        await reviewGroup(wave[0]);
+      } else {
+        await Promise.all(wave.map((group) => reviewGroup(group)));
+      }
       // Persistence errors escape here, outside provider/fallback handlers.
-      // Do not spend on another batch if durable progress cannot be saved.
+      // Do not spend on another wave if durable progress cannot be saved.
       await saveProgress();
+      if (waveSize < batchConcurrency) {
+        // Adjust index if budget capped this wave smaller than batchConcurrency
+        index += waveSize - batchConcurrency;
+      }
     }
-    if (batches.length > calls) incomplete = true;
+    if (batches.length > calls || providerAborted) incomplete = true;
   } else {
     for (const input of pending) {
       if (calls >= maximumCalls || reviewer.isStopped?.()) { incomplete = true; break; }

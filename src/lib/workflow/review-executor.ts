@@ -19,12 +19,22 @@ function token(values: unknown) {
   return createHash("sha256").update(canonical(values)).digest("hex");
 }
 export async function executeReviewRequest(request: Request) {
-  const body = await request.json();
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  let body: Record<string, any>;
+  try {
+    const parsed = await request.json();
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return NextResponse.json({ error: "Invalid review request." }, { status: 400 });
+    }
+    body = parsed;
+  } catch {
+    return NextResponse.json({ error: "Invalid or empty JSON request body." }, { status: 400 });
+  }
   if (
     typeof body.proposalId !== "string" ||
     !body.proposalId.trim() ||
-    !["clarification", "manager"].includes(body.kind) ||
-    !["load", "save", "submit", "continue", "apply"].includes(body.action)
+    !["clarification", "manager"].includes(String(body.kind)) ||
+    !["load", "save", "submit", "continue", "apply"].includes(String(body.action))
   )
     return NextResponse.json(
       { error: "Invalid review request." },

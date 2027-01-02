@@ -262,6 +262,12 @@ export function ProposalApp({ user }: { user: { displayName: string; email: stri
           <WorkflowProgressBar
             progress={w.workflowRuntime.progress}
             status={w.isRunningWorkflow ? "running" : w.workflowRuntime.status}
+            executionState={
+              w.isRunningWorkflow && w.workflowRuntime.status !== "running"
+                ? "direct"
+                : w.workflowRuntime.executionState
+            }
+            statusDetail={w.workflowRuntime.message}
             fallbackMessage={w.statusMessage || w.workflowRuntime.message}
           />
         )}

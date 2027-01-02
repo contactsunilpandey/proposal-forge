@@ -4,6 +4,7 @@ import { authErrorResponse, requireUser } from "@/lib/auth/session";
 import { getCompiledGraph } from "@/lib/workflow/graph";
 import { deriveWorkflowStatus, resolveWorkflowError, workflowStatusMessage } from "@/lib/workflow/workflow-status";
 import { runtimeProfile } from "@/lib/ai/runtime-profile";
+import { activeLockedProposalIds } from "@/lib/workflow/action-lock";
 
 export async function GET() {
   try {
@@ -17,12 +18,23 @@ export async function GET() {
       WHERE (t.owner_id=$1 OR $2='admin' OR pa.user_id=$1) AND NOT (COALESCE(t.metadata,'{}'::jsonb) ? 'removedAt')
       ORDER BY COALESCE(t.metadata->>'createdAt',t.metadata->>'created_at') DESC NULLS LAST LIMIT 50`, [user.id,user.role]);
     const graph = await getCompiledGraph();
+    const proposalIds = result.rows.map((row: { id: string }) => row.id);
+    const [lockedIds, activeJobsResult] = await Promise.all([
+      activeLockedProposalIds(pool, proposalIds),
+      proposalIds.length
+        ? pool
+            .query("SELECT DISTINCT proposal_id FROM workflow_jobs WHERE proposal_id = ANY($1::uuid[]) AND status IN ('queued','running')", [proposalIds])
+            .catch((error: { code?: string }) => (error.code === "42P01" ? { rows: [] } : Promise.reject(error)))
+        : Promise.resolve({ rows: [] }),
+    ]);
+    const activeJobIds = new Set(activeJobsResult.rows.map((row: { proposal_id: string }) => row.proposal_id));
     const proposals = await Promise.all(result.rows.map(async row => {
       try {
         const snapshot = await graph.getState({ configurable: { thread_id: row.id } });
         const values = snapshot.values || {};
         const error = resolveWorkflowError(values.workflowError, snapshot.tasks, snapshot.createdAt);
-        const status = deriveWorkflowStatus({ hasState: Object.keys(values).length > 0, nextNodes: snapshot.next, exportUrl: values.exportUrl, error });
+        const hasActiveExecution = lockedIds.has(row.id) || activeJobIds.has(row.id);
+        const status = deriveWorkflowStatus({ hasState: Object.keys(values).length > 0, nextNodes: snapshot.next, exportUrl: values.exportUrl, error, hasActiveExecution });
         const findings = Array.isArray(values.qualityReport?.findings) ? values.qualityReport.findings : [];
         const unresolved = findings.filter((finding: { blocking?: boolean; status?: string }) => finding.blocking && !["resolved","accepted"].includes(finding.status || "")).length;
         return { ...row, status, stage: workflowStatusMessage(snapshot.next?.[0]), unresolved_findings: unresolved,

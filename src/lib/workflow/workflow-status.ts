@@ -5,12 +5,37 @@ export type WorkflowRunStatus =
   | "failed"
   | "completed";
 
+export type WorkflowExecutionState =
+  | "idle"
+  | "direct"
+  | "background_running"
+  | "background_queued"
+  | "worker_offline"
+  | "interrupted"
+  | "waiting_for_input"
+  | "failed"
+  | "completed";
+
 export interface WorkflowErrorState {
   message: string;
   node: string | null;
   requestId: string;
   occurredAt: string;
   retryable: boolean;
+}
+
+export function interruptedRunError(
+  node: string | null | undefined,
+  lastCheckpointAt?: string | null,
+): WorkflowErrorState {
+  const stageLabel = workflowStatusMessage(node);
+  return {
+    message: `Previous run was interrupted during "${stageLabel}" (no active server or worker process is running). Saved progress is intact — click Retry from checkpoint to resume.`,
+    node: node ?? null,
+    requestId: "interrupted",
+    occurredAt: lastCheckpointAt || "",
+    retryable: true,
+  };
 }
 
 /** LangGraph can persist a task error even when the route never saves workflowError. */
@@ -60,11 +85,18 @@ export function deriveWorkflowStatus(input: {
   nextNodes?: readonly string[];
   exportUrl?: string | null;
   error?: WorkflowErrorState | null;
+  /**
+   * When explicitly `false`, a checkpoint paused on an automated node with no
+   * live direct execution lock and no active background job is treated as
+   * interrupted (`failed`, retryable) rather than misleadingly `"running"`.
+   */
+  hasActiveExecution?: boolean;
 }): WorkflowRunStatus {
   if (!input.hasState) return "not_started";
   if (input.error) return "failed";
   if (input.exportUrl || !input.nextNodes?.length) return "completed";
   if (isHumanInputNode(input.nextNodes[0])) return "waiting_for_input";
+  if (input.hasActiveExecution === false) return "failed";
   return "running";
 }
 

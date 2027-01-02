@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { deriveWorkflowStatus, resolveWorkflowError, workflowStageForNode, workflowStatusMessage } from "./workflow-status";
+import {
+  deriveWorkflowStatus,
+  interruptedRunError,
+  resolveWorkflowError,
+  workflowStageForNode,
+  workflowStatusMessage,
+} from "./workflow-status";
 
 describe("workflow status", () => {
   it("distinguishes both human-input checkpoints from running work", () => {
@@ -31,5 +37,38 @@ describe("workflow status", () => {
     expect(workflowStageForNode("generateProposalSectionNode")).toBe(6);
     expect(workflowStageForNode("aiReviewNode")).toBe(7);
     expect(workflowStatusMessage("aiReviewNode")).toBe("Evaluating proposal quality");
+  });
+
+  it("treats an automated checkpoint with no active execution as an interrupted retryable failure", () => {
+    expect(
+      deriveWorkflowStatus({
+        hasState: true,
+        nextNodes: ["aiReviewNode"],
+        hasActiveExecution: false,
+      }),
+    ).toBe("failed");
+
+    // Human-input gates remain waiting_for_input even with no active execution
+    expect(
+      deriveWorkflowStatus({
+        hasState: true,
+        nextNodes: ["managerReviewGateNode"],
+        hasActiveExecution: false,
+      }),
+    ).toBe("waiting_for_input");
+
+    // Active execution keeps status running
+    expect(
+      deriveWorkflowStatus({
+        hasState: true,
+        nextNodes: ["aiReviewNode"],
+        hasActiveExecution: true,
+      }),
+    ).toBe("running");
+
+    const err = interruptedRunError("aiReviewNode", "2026-12-31T10:47:48.684Z");
+    expect(err.retryable).toBe(true);
+    expect(err.node).toBe("aiReviewNode");
+    expect(err.message).toContain("Evaluating proposal quality");
   });
 });

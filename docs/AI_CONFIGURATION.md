@@ -209,6 +209,7 @@ EMBEDDING_DIMENSIONS="1536"
 | `LOCAL_AI_CONTEXT_TOKENS` | `8192` | Context window budget used to scale local prompt truncation (`nodes.ts`). |
 | `LOCAL_AI_SECTION_INPUT_CHARACTERS` | `12000` | Per-section input character budget for small local models. |
 | `CLAIM_REVIEW_BUDGET_USD` | `5` | Hard per-run USD ceiling for semantic claim verification. |
+| `CLAIM_REVIEW_CONCURRENCY` | `1` (local) / `3` (cloud) | Max parallel `claimReviewBatch` calls per wave (capped at `6`). |
 | `AI_GUARDRAIL_POLICY` | `disabled` | Set `"baseline-v1"` to enable secret-leak blocking and prompt-injection review (`src/lib/ai/guardrails.ts`). |
 
 ---
