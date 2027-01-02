@@ -595,4 +595,38 @@ describe("Exact replacement and convergence", () => {
     expect(seenByLlm).toContain("ISO 27001 certified");
     expect(seenByLlm).toContain("15%");
   });
+
+  it("does not recursively split batches on provider_unavailable and fails fast after consecutive outages", async () => {
+    const proposal: ProposalDraft = {
+      understanding: {
+        title: "Understanding",
+        blocks: Array.from({ length: 12 }, (_, idx) => ({
+          type: "paragraph" as const,
+          text: `The supplier commits to delivering milestone ${idx + 1} with 99.9% availability.`,
+          requirementIds: [],
+          evidenceIds: [],
+        })),
+      },
+    };
+    const batchCalls: number[] = [];
+    const mockReviewer = Object.assign(
+      vi.fn(async () => {
+        throw new Error("should not fall back to individual calls during provider outage");
+      }),
+      {
+        batch: vi.fn(async (inputs: unknown[]) => {
+          batchCalls.push(inputs.length);
+          const err = Object.assign(new Error("503 Service Unavailable"), { status: 503 });
+          throw err;
+        }),
+      },
+    );
+
+    const result = await reviewClaims(proposal, [], mockReviewer as never, undefined, 20);
+    // Should stop after 2 consecutive provider_unavailable batches without splitting them into smaller calls
+    expect(batchCalls.length).toBe(2);
+    expect(mockReviewer).not.toHaveBeenCalled();
+    expect(result.incomplete).toBe(true);
+    expect(Object.values(result.failureKinds ?? {})).toContain("provider_error");
+  });
 });
