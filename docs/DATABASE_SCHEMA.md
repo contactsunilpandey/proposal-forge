@@ -99,3 +99,5 @@ To support multiple embedding profiles cleanly:
 1. Keep accounts, threads, checkpoints, commercials, and observability in your primary database (`DATABASE_URL`).
 2. Initialize a dedicated 768-dim vector database (e.g., `ai_app_gemini_vec`) using `db/vector_store_768.sql` and point `GEMINI_VECTOR_DATABASE_URL` to it.
 3. Re-ingest source documents whenever switching to a new embedding space.
+
+For step-by-step SQL commands (both dedicated vector DBs and in-place `DATABASE_URL` dimension changes), see [AI, Model & Embedding Configuration Guide — Changing Embedding Dimensions](AI_CONFIGURATION.md#6-step-by-step-changing-embedding-dimensions).

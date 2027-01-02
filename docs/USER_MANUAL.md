@@ -108,6 +108,7 @@ Admins can choose from five server profiles. Unavailable options are disabled au
   1. Selecting any paid cloud profile prompts for explicit confirmation because it enables paid API calls for all users.
   2. Clicking **Stage selected profile** writes the selection atomically to `.runtime/ai-profile.json` without interrupting in-flight requests.
   3. Wait until no workflow is running, then **restart both the Next.js web application and `npm run worker`** so both processes boot with the newly staged profile.
+  4. For `.env.local` vs. `.runtime/ai-profile.json` precedence, generic `AI_*` setup, and step-by-step embedding dimension changes, see [AI, Model & Embedding Configuration Guide](AI_CONFIGURATION.md).
 
 ##### 2. Workflow Execution Policy (`ExecutionPolicyPanel`)
 Controls how **substantial workflow operations** (proposal generation, section drafting, claim verification, manager review re-runs) execute. **Live chat and lightweight lookups always remain direct** for low-latency responsiveness.
