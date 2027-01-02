@@ -143,6 +143,7 @@ curl -sS -i http://localhost:3000/api/health
 | [**Project Evolution**](docs/EVOLUTION.md) | How the platform evolved from Phase 1 MVP through LangGraph HITL, Release 3 Claim Verification, and Pilot M1–M3 milestones. |
 | [**Product Roadmap**](docs/ROADMAP.md) | Current release status, governing safety invariants, and deferred post-pilot Releases 4–10 (collaborative review, governed org knowledge, enterprise hardening). |
 | [**Deployment & Operations**](docs/DEPLOYMENT_AND_OPERATIONS.md) | Environment & secret checklist, ordered DB migrations, local vs. cloud AI profiles, worker tuning, `/api/health`, backup/rollback runbook. |
+| [**AI & Embedding Configuration**](docs/AI_CONFIGURATION.md) | Complete guide to `AI_*` generic vs. provider-specific keys, `.runtime/ai-profile.json` precedence, primary vs. fast model routing, copy-paste provider recipes, and step-by-step embedding dimension changes. |
 | [**Testing & Evaluation**](docs/TESTING_AND_EVALUATION.md) | Unit/UI testing, claim-policy & frozen incident regression fixtures, RAG evaluation harness, and acceptance rubric. |
 | [**Product Roadmap v1.1 (Full Reference)**](docs/reference/product-roadmap-v1.1.md) | Complete governing specification for Releases 1–10 and safety invariants. |
 | [**Contributing Guide**](CONTRIBUTING.md) | Branching, Conventional Commits, Spec-Driven Development workflow, and non-negotiable architectural invariants. |

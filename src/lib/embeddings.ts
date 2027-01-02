@@ -47,11 +47,12 @@ export function getLangChainEmbeddingModel(indexProfile?: EmbeddingIndexProfile)
   const embeddingModel = indexProfile?.model ?? runtime.embeddingModel;
   const embeddingDimensions = indexProfile?.dimensions ?? runtime.embeddingDimensions;
   const embeddingBaseURL = indexProfile?.baseURL ?? runtime.embeddingBaseURL;
+  const isActiveEmbeddingProvider = provider === runtime.embeddingProvider;
 
   switch (provider) {
     case 'openai':
       return new OpenAIEmbeddings({
-        apiKey: process.env.OPENAI_API_KEY,
+        apiKey: isActiveEmbeddingProvider ? runtime.embeddingApiKey : process.env.OPENAI_API_KEY,
         modelName: embeddingModel,
         dimensions: embeddingDimensions,
       });
@@ -60,7 +61,9 @@ export function getLangChainEmbeddingModel(indexProfile?: EmbeddingIndexProfile)
       // Uses Gemini's OpenAI-compatible embeddings endpoint so `dimensions`
       // (Matryoshka outputDimensionality, e.g., 768 or 1536) is respected for gemini-embedding-001.
       return new OpenAIEmbeddings({
-        apiKey: process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY,
+        apiKey: isActiveEmbeddingProvider
+          ? runtime.embeddingApiKey
+          : process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY,
         modelName: embeddingModel,
         dimensions: embeddingDimensions,
         configuration: {
@@ -70,7 +73,7 @@ export function getLangChainEmbeddingModel(indexProfile?: EmbeddingIndexProfile)
 
     case 'ollama':
       return new OpenAIEmbeddings({
-        apiKey: 'ollama',
+        apiKey: isActiveEmbeddingProvider ? runtime.embeddingApiKey : (process.env.OLLAMA_API_KEY || 'ollama'),
         modelName: embeddingModel,
         configuration: {
           baseURL: embeddingBaseURL,
@@ -82,7 +85,7 @@ export function getLangChainEmbeddingModel(indexProfile?: EmbeddingIndexProfile)
       // Forces requests to be sent 1-by-1 to prevent LM Studio truncation errors
       // batchSize: 1,  
       return new OpenAIEmbeddings({
-        apiKey: process.env.LMSTUDIO_API_KEY,
+        apiKey: isActiveEmbeddingProvider ? runtime.embeddingApiKey : process.env.LMSTUDIO_API_KEY,
         modelName: embeddingModel,
         dimensions: embeddingDimensions,
         batchSize: 1, // Sends 1-by-1 to avoid array parsing issues on local endpoints

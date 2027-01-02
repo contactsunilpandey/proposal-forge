@@ -73,8 +73,74 @@ describe("runtime AI profile", () => {
       embeddingModel: "gemini-embedding-001",
       embeddingDimensions: 1536,
       embeddingBaseURL: undefined,
+      embeddingApiKey: "google-fallback-key",
       localOnly: false,
       promptProfile: "openai",
+    });
+  });
+  it("supports generic AI_API_KEY, AI_MODEL, and AI_FAST_MODEL across providers and shares key with matching embeddings", () => {
+    vi.stubEnv("AI_PROVIDER", "gemini");
+    vi.stubEnv("AI_API_KEY", "generic-gemini-key");
+    vi.stubEnv("AI_MODEL", "gemini-3.5-flash");
+    vi.stubEnv("AI_FAST_MODEL", "gemini-3.5-flash-lite");
+    vi.stubEnv("EMBEDDING_PROVIDER", "gemini");
+    vi.stubEnv("GEMINI_API_KEY", "");
+    vi.stubEnv("GOOGLE_API_KEY", "");
+
+    expect(runtimeProfile()).toMatchObject({
+      provider: "gemini",
+      model: "gemini-3.5-flash",
+      fastModel: "gemini-3.5-flash-lite",
+      apiKey: "generic-gemini-key",
+      embeddingProvider: "gemini",
+      embeddingApiKey: "generic-gemini-key",
+    });
+  });
+  it("respects GEMINI_FAST_MODEL in configured mode when AI_FAST_MODEL is unset", () => {
+    vi.stubEnv("AI_PROVIDER", "gemini");
+    vi.stubEnv("AI_MODEL", "");
+    vi.stubEnv("AI_FAST_MODEL", "");
+    vi.stubEnv("GEMINI_MODEL", "gemini-3.5-flash");
+    vi.stubEnv("GEMINI_FAST_MODEL", "gemini-3.5-flash-lite");
+    vi.stubEnv("GEMINI_API_KEY", "gem-key");
+    vi.stubEnv("EMBEDDING_PROVIDER", "gemini");
+
+    expect(runtimeProfile()).toMatchObject({
+      provider: "gemini",
+      model: "gemini-3.5-flash",
+      fastModel: "gemini-3.5-flash-lite",
+      apiKey: "gem-key",
+      embeddingApiKey: "gem-key",
+    });
+  });
+  it("uses EMBEDDING_API_KEY when set for mixed chat and embedding providers", () => {
+    vi.stubEnv("AI_PROVIDER", "anthropic");
+    vi.stubEnv("AI_API_KEY", "anthropic-key");
+    vi.stubEnv("EMBEDDING_PROVIDER", "openai");
+    vi.stubEnv("EMBEDDING_API_KEY", "dedicated-embed-key");
+
+    expect(runtimeProfile()).toMatchObject({
+      provider: "anthropic",
+      apiKey: "anthropic-key",
+      embeddingProvider: "openai",
+      embeddingApiKey: "dedicated-embed-key",
+    });
+  });
+  it("does not leak generic AI_API_KEY or AI_MODEL into Admin UI switched profiles", () => {
+    mockSelection.mockReturnValue("openai-full");
+    vi.stubEnv("AI_PROVIDER", "lmstudio");
+    vi.stubEnv("AI_API_KEY", "local-generic-key");
+    vi.stubEnv("AI_MODEL", "qwen/qwen3-4b-2507");
+    vi.stubEnv("OPENAI_API_KEY", "real-openai-key");
+    vi.stubEnv("OPENAI_MODEL", "gpt-4.1-mini");
+
+    expect(runtimeProfile()).toMatchObject({
+      name: "openai-full",
+      provider: "openai",
+      model: "gpt-4.1-mini",
+      apiKey: "real-openai-key",
+      embeddingProvider: "openai",
+      embeddingApiKey: "real-openai-key",
     });
   });
 });

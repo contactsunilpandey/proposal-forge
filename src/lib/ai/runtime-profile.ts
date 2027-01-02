@@ -32,6 +32,7 @@ export interface RuntimeProfile {
   embeddingModel: string;
   embeddingDimensions: number;
   embeddingBaseURL?: string;
+  embeddingApiKey: string;
   localOnly: boolean;
   promptProfile: "openai" | "small-local";
 }
@@ -42,11 +43,48 @@ function positiveInteger(name: string, fallback: number) {
   return value;
 }
 
+function providerSpecificApiKey(provider: AiProvider): string {
+  switch (provider) {
+    case "openai":
+      return process.env.OPENAI_API_KEY || "";
+    case "lmstudio":
+      return process.env.LMSTUDIO_API_KEY || "lmstudio";
+    case "ollama":
+      return process.env.OLLAMA_API_KEY || "ollama";
+    case "gemini":
+      return process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || "";
+    case "anthropic":
+      return process.env.ANTHROPIC_API_KEY || "";
+    case "grok":
+    case "xai":
+      return process.env.XAI_API_KEY || "";
+    case "openai_compatible":
+      return process.env.AI_API_KEY || "";
+  }
+}
+
+function providerSpecificFastModel(provider: AiProvider): string | undefined {
+  switch (provider) {
+    case "openai":
+      return process.env.OPENAI_FAST_MODEL || undefined;
+    case "gemini":
+      return process.env.GEMINI_FAST_MODEL || undefined;
+    case "anthropic":
+      return process.env.ANTHROPIC_FAST_MODEL || undefined;
+    case "grok":
+    case "xai":
+      return process.env.XAI_FAST_MODEL || undefined;
+    default:
+      return undefined;
+  }
+}
+
 export function runtimeProfile(): RuntimeProfile {
   const selection = runtimeSelection();
   const configuredProvider = providerSchema.parse(process.env.AI_PROVIDER || "openai");
   const openaiSelected = selection === "openai" || selection === "openai-full";
   const geminiSelected = selection === "gemini" || selection === "gemini-full";
+  const isSwitched = openaiSelected || geminiSelected;
   const provider = openaiSelected ? "openai" : geminiSelected ? "gemini" : configuredProvider;
   const defaultEmbeddingProvider = embeddingProviderSchema.safeParse(configuredProvider).success ? configuredProvider : "openai";
   const embeddingProvider = embeddingProviderSchema.parse(
@@ -56,11 +94,11 @@ export function runtimeProfile(): RuntimeProfile {
         ? "gemini"
         : process.env.EMBEDDING_PROVIDER || defaultEmbeddingProvider,
   );
-  const localOnly = (openaiSelected || geminiSelected) ? false : (process.env.AI_LOCAL_ONLY || "false").toLowerCase() === "true";
+  const localOnly = isSwitched ? false : (process.env.AI_LOCAL_ONLY || "false").toLowerCase() === "true";
   if (localOnly && (!isLocalAiProvider(provider) || !["lmstudio", "ollama"].includes(embeddingProvider))) {
     throw new Error("AI_LOCAL_ONLY=true requires local model and embedding providers.");
   }
-  const baseURL = provider === "ollama"
+  const providerBaseURL = provider === "ollama"
     ? process.env.OLLAMA_BASE_URL || "http://127.0.0.1:11434/v1"
     : provider === "lmstudio"
       ? process.env.LMSTUDIO_BASE_URL || "http://127.0.0.1:1234/v1"
@@ -73,6 +111,7 @@ export function runtimeProfile(): RuntimeProfile {
             : provider === "anthropic"
               ? process.env.ANTHROPIC_BASE_URL
               : undefined;
+  const baseURL = isSwitched ? providerBaseURL : (process.env.AI_BASE_URL || providerBaseURL);
   const embeddingBase = embeddingProvider === "ollama"
     ? process.env.OLLAMA_BASE_URL || "http://127.0.0.1:11434/v1"
     : process.env.LMSTUDIO_BASE_URL || "http://127.0.0.1:1234/v1";
@@ -96,20 +135,13 @@ export function runtimeProfile(): RuntimeProfile {
     ? process.env.OPENAI_FAST_MODEL || model
     : geminiSelected
       ? process.env.GEMINI_FAST_MODEL || model
-      : process.env.AI_FAST_MODEL || (provider === "openai" ? process.env.OPENAI_FAST_MODEL || model : model);
-  const apiKey = provider === "openai"
-    ? process.env.OPENAI_API_KEY || ""
-    : provider === "lmstudio"
-      ? process.env.LMSTUDIO_API_KEY || "lmstudio"
-      : provider === "ollama"
-        ? process.env.OLLAMA_API_KEY || "ollama"
-        : provider === "gemini"
-          ? process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || ""
-          : provider === "anthropic"
-            ? process.env.ANTHROPIC_API_KEY || ""
-            : provider === "grok" || provider === "xai"
-              ? process.env.XAI_API_KEY || ""
-              : process.env.AI_API_KEY || "";
+      : process.env.AI_FAST_MODEL || providerSpecificFastModel(provider) || model;
+  const apiKey = isSwitched
+    ? providerSpecificApiKey(provider)
+    : process.env.AI_API_KEY || providerSpecificApiKey(provider);
+  const embeddingApiKey = isSwitched
+    ? providerSpecificApiKey(embeddingProvider)
+    : process.env.EMBEDDING_API_KEY || (embeddingProvider === provider ? apiKey : providerSpecificApiKey(embeddingProvider));
   if (provider === "openai_compatible" && !baseURL) {
     throw new Error("AI_BASE_URL is required for AI_PROVIDER=openai_compatible.");
   }
@@ -140,6 +172,7 @@ export function runtimeProfile(): RuntimeProfile {
         ? positiveInteger("GEMINI_EMBEDDING_DIMENSIONS", 768)
         : positiveInteger("EMBEDDING_DIMENSIONS", embeddingProvider === "openai" ? 1536 : 768),
     embeddingBaseURL: ["openai", "gemini"].includes(embeddingProvider) ? undefined : embeddingBase,
+    embeddingApiKey,
     localOnly,
     promptProfile: isLocalAiProvider(provider) ? "small-local" : "openai",
   };
