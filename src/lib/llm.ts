@@ -14,7 +14,7 @@ export function getLanguageModel() {
       // Ollama provides an OpenAI-compatible endpoint at /v1
       const ollama = createOpenAI({
         baseURL: profile.baseURL,
-        apiKey: 'ollama', // dummy key required by SDK
+        apiKey: profile.apiKey,
       });
       return ollama(profile.model);
     }
@@ -23,28 +23,32 @@ export function getLanguageModel() {
       // LM Studio provides an OpenAI-compatible endpoint at /v1
       const lmstudio = createOpenAI({
         baseURL: profile.baseURL,
-        apiKey: process.env.LMSTUDIO_API_KEY,
+        apiKey: profile.apiKey,
       });
       return lmstudio(profile.model);
     }
 
     case 'openai': {
       const openai = createOpenAI({
-        apiKey: process.env.OPENAI_API_KEY,
+        apiKey: profile.apiKey,
+        ...(profile.baseURL ? { baseURL: profile.baseURL } : {}),
       });
       return openai(profile.model);
     }
 
-    case 'gemini': {
-      // Gemini's OpenAI-compatible endpoint implements /chat/completions (not OpenAI's /responses API)
-      const gemini = createOpenAI({
+    case 'gemini':
+    case 'grok':
+    case 'xai':
+    case 'openai_compatible': {
+      // OpenAI-compatible endpoints implement /chat/completions (not OpenAI's /responses API)
+      const client = createOpenAI({
         baseURL: profile.baseURL,
         apiKey: profile.apiKey,
       });
-      return gemini.chat(profile.model);
+      return client.chat(profile.model);
     }
 
     default:
-      throw new Error(`Unsupported LLM_PROVIDER: ${provider}`);
+      throw new Error(`Unsupported AI_PROVIDER for streaming chat: ${provider}`);
   }
 }
